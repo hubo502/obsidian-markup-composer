@@ -1,0 +1,140 @@
+/* Container for the tag view and its modal */
+.markup-tag-container {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0.25em;
+}
+
+.markup-composer-widget [data-is-block="true"] {
+  margin: 0;
+}
+
+/* The tag button itself */
+.markup-tag-view {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent, #ffffff);
+  border: none;
+  padding: 0 6px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+  vertical-align: middle;
+}
+
+.markup-tag-view:hover {
+  background-color: var(--interactive-accent-hover);
+}
+
+/* The modal showing attributes */
+.markup-tag-modal {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: var(--layer-popover);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  padding: var(--size-4-2);
+  min-width: 48ch;
+  max-width: 64ch;
+
+  /* Hidden state */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
+}
+
+/* Visible state */
+.markup-tag-modal.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Attribute list styling */
+.markup-tag-attrs,
+.markup-tag-nested-tags {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-normal);
+  display: grid;
+  column-gap: 4px;
+}
+.markup-tag-nested-tags {
+  gap: 2px;
+}
+.markup-tag-attrs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.markup-tag-nested-tags dd {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+}
+
+.markup-tag-nested-tags dd,
+.markup-tag-attrs dd {
+  margin: 0;
+}
+
+.markup-tag-nested-tags dd > label {
+  grid-column: 1 / -1;
+  font-weight: bold;
+}
+
+.markup-tag-attrs dt,
+.markup-tag-nested-tags dt {
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  margin-top: 8px;
+  display: block;
+  grid-column: 1 / -1;
+}
+
+.markup-tag-nested-tags dd {
+  margin: 0;
+  padding: 0.5em;
+}
+
+.markup-tag-attrs dt:first-child,
+.markup-tag-nested-tags dt:first-child {
+  margin-top: 0;
+}
+
+.markup-tag-attrs label,
+.markup-tag-nested-tags label {
+  color: var(--code-property);
+  margin-right: 4px;
+}
+
+.markup-tag-attrs span,
+.markup-tag-nested-tags span {
+  color: var(--code-string);
+}
+
+/* Nested tags specific styling */
+.markup-tag-nested-tags {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* Hide fold indicator for lines containing markup widgets */
+.markup-composer-no-fold .cm-fold-indicator {
+  display: none !important;
+}
+
+.markup-tag-block-name {
+  display: inline-block;
+  padding-right: 0.25em;
+  font-weight: bold;
+  opacity: 0.2;
+}
