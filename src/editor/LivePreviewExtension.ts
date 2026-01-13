@@ -1,180 +1,161 @@
-import { Decoration, DecorationSet, EditorView, WidgetType, ViewPlugin, ViewUpdate } from "@codemirror/view";
-import { RangeSetBuilder, StateField, Transaction, EditorState, StateEffect, Prec } from "@codemirror/state";
-import { syntaxTree } from "@codemirror/language";
-import { MarkdownView, editorLivePreviewField } from "obsidian";
-import { findTagStartingAt, TagInfo } from "../utils/parser";
-import { STANDARD_TAGS } from "../constants";
-import * as React from "react";
-import * as ReactDOMClient from "react-dom/client";
-import { TagView } from "../ui/TagView";
-import { MarkupComposerModal } from "../ui/MarkupComposerModal";
-import MarkupComposerPlugin from "../../main";
+import { Decoration, DecorationSet, EditorView, WidgetType } from "@codemirror/view";
+import { RangeSetBuilder, StateField, EditorState, Prec } from "@codemirror/state";
+import { editorLivePreviewField } from "obsidian";
+import { parseDirectives, MarkupElement } from "../utils/parser";
 
-class MarkupWidget extends WidgetType {
-  tagInfo: TagInfo;
-  plugin: MarkupComposerPlugin;
+class DirectiveWidget extends WidgetType {
+  element: MarkupElement;
 
-  constructor(tagInfo: TagInfo, plugin: MarkupComposerPlugin) {
+  constructor(element: MarkupElement) {
     super();
-    this.tagInfo = tagInfo;
-    this.plugin = plugin;
+    this.element = element;
   }
 
-  // Optimize equality check to prevent unnecessary re-renders
-  eq(other: MarkupWidget): boolean {
-    return (
-      other.tagInfo.tagName === this.tagInfo.tagName &&
-      other.tagInfo.innerHTML === this.tagInfo.innerHTML &&
-      other.tagInfo.outerHTML === this.tagInfo.outerHTML &&
-      JSON.stringify(other.tagInfo.attributes) === JSON.stringify(this.tagInfo.attributes)
-    );
+  eq(other: DirectiveWidget): boolean {
+    return other.element.name === this.element.name && other.element.type === this.element.type && JSON.stringify(other.element.data) === JSON.stringify(this.element.data);
   }
 
   toDOM(view: EditorView): HTMLElement {
-    const container = document.createElement("span");
-    container.className = "markup-composer-widget";
-    // container.contentEditable = "false"; // WidgetType handles this usually
+    const el = document.createElement("div");
+    el.className = "x-directive-widget";
 
-    const root = ReactDOMClient.createRoot(container);
+    const tag = document.createElement("span");
+    tag.className = "x-directive-tag";
 
-    // Prepare content (remove child tags from innerHTML for display)
-    let cleanContent = this.tagInfo.innerHTML;
-    if (this.tagInfo.childTags) {
-      for (const child of this.tagInfo.childTags) {
-        cleanContent = cleanContent.replace(child.outerHTML, "");
+    if (this.element.type === "directive-container") {
+      el.classList.add("x-directive-container-start");
+      tag.textContent = `:::${this.element.name}`;
+    } else if (this.element.type === "directive-end") {
+      el.classList.add("x-directive-container-end");
+      // Use the name if available (from nesting pairing), otherwise fallback to empty
+      tag.textContent = this.element.name ? `${this.element.name}:::` : `:::`;
+    } else if (this.element.type === "directive-leaf") {
+      el.classList.add("x-directive-leaf");
+      tag.textContent = `::${this.element.name}`;
+    }
+
+    el.appendChild(tag);
+
+    if (this.element.data) {
+      const params = typeof this.element.data === "string" ? this.element.data : this.element.data.params;
+      if (params) {
+        const popup = document.createElement("div");
+        popup.className = "x-directive-popup";
+
+        const attrRegex = /[a-zA-Z0-9\-_]+(?:=(?:"[^"]*"|'[^']*'|[^ \t\r\n"']*))?/g;
+        const matches = typeof params === "string" ? params.match(attrRegex) : null;
+
+        if (matches && matches.length > 0) {
+          matches.forEach((m) => {
+            const div = document.createElement("div");
+
+            const eqIndex = m.indexOf("=");
+            if (eqIndex !== -1) {
+              const key = m.substring(0, eqIndex);
+              const val = m.substring(eqIndex + 1);
+
+              const keySpan = document.createElement("span");
+              keySpan.className = "x-directive-key";
+              keySpan.textContent = key;
+
+              const eqSpan = document.createElement("span");
+              eqSpan.className = "x-directive-eq";
+              eqSpan.textContent = "=";
+
+              const valSpan = document.createElement("span");
+              valSpan.className = "x-directive-val";
+              valSpan.textContent = val;
+
+              div.appendChild(keySpan);
+              div.appendChild(eqSpan);
+              div.appendChild(valSpan);
+            } else {
+              const keySpan = document.createElement("span");
+              keySpan.className = "x-directive-key";
+              keySpan.textContent = m;
+              div.appendChild(keySpan);
+            }
+
+            popup.appendChild(div);
+          });
+        } else {
+          popup.textContent = params;
+        }
+
+        el.appendChild(popup);
       }
     }
-    const contentNode = document.createTextNode(cleanContent);
 
-    root.render(
-      React.createElement(TagView, {
-        tagName: this.tagInfo.tagName,
-        attributes: this.tagInfo.attributes,
-        originalChildren: [contentNode],
-        childTags: this.tagInfo.childTags,
-        onEdit: () => {
-          const workspace = this.plugin.app.workspace;
-          const markdownView = workspace.getActiveViewOfType(MarkdownView);
-          if (markdownView) {
-            new MarkupComposerModal(this.plugin.app, markdownView.editor, this.tagInfo).open();
-          }
-        },
-      })
-    );
-
-    return container;
+    return el;
   }
 }
 
-function buildDecorations(state: EditorState, plugin: MarkupComposerPlugin): DecorationSet {
+interface DecorationSpec {
+  from: number;
+  to: number;
+  decoration: Decoration;
+}
+
+function buildDecorations(state: EditorState): DecorationSet {
   const builder = new RangeSetBuilder<Decoration>();
 
-  // Use Obsidian's native field to check for Live Preview mode
-  if (!state.field(editorLivePreviewField)) {
+  try {
+    const isLivePreview = state.field(editorLivePreviewField);
+    if (!isLivePreview) return builder.finish();
+  } catch (e) {
     return builder.finish();
   }
 
   const text = state.doc.toString();
-  const tree = syntaxTree(state);
+  const selection = state.selection;
 
-  let pos = 0;
-  let lastDecoratedLine = -1;
-  let lastAddedTo = 0;
+  const allDecorations: DecorationSpec[] = [];
 
-  while (pos < text.length) {
-    const nextLt = text.indexOf("<", pos);
-    if (nextLt === -1) break;
-
-    // Check syntax tree at this position
-    // We want to skip if we are inside a code block, inline code, or HTML block that shouldn't be touched.
-    const node = tree.resolveInner(nextLt, 1);
-    const nodeName = node.name;
-
-    // Common Markdown node names to skip:
-    // FencedCode, CodeBlock, InlineCode, Comment
-    if (nodeName.includes("Code") || nodeName.includes("code") || nodeName === "Comment") {
-      pos = nextLt + 1;
-      continue;
-    }
-
-    const tagInfo = findTagStartingAt(text, nextLt);
-    if (!tagInfo) {
-      pos = nextLt + 1;
-      continue;
-    }
-
-    if (STANDARD_TAGS.has(tagInfo.tagName.toUpperCase())) {
-      // If standard tag, skip the opening bracket and continue searching inside
-      pos = nextLt + 1;
-      continue;
-    }
-
-    // Found custom tag
-
-    // Add line decoration to hide fold indicator
-    // Only add if we haven't processed this line yet and ordering allows it
-    const tagLine = state.doc.lineAt(tagInfo.start);
-    if (tagLine.number > lastDecoratedLine) {
-      if (tagLine.from >= lastAddedTo) {
-        builder.add(
-          tagLine.from,
-          tagLine.from,
-          Decoration.line({
-            attributes: { class: "markup-composer-no-fold" },
-          })
-        );
-        lastDecoratedLine = tagLine.number;
-        lastAddedTo = tagLine.from;
-      }
-    }
-
-    // Check if it overlaps with selection
-    const selection = state.selection;
-    let overlapsSelection = false;
+  // Scan for directives
+  const directives = parseDirectives(text);
+  for (const dir of directives) {
+    let cursorOverlaps = false;
     for (const range of selection.ranges) {
-      if (range.from <= tagInfo.end && range.to >= tagInfo.start) {
-        overlapsSelection = true;
+      if (range.from <= dir.end && range.to >= dir.start) {
+        cursorOverlaps = true;
         break;
       }
     }
 
-    if (!overlapsSelection) {
-      builder.add(
-        tagInfo.start,
-        tagInfo.end,
-        Decoration.replace({
-          widget: new MarkupWidget(tagInfo, plugin),
-        })
-      );
-      lastAddedTo = tagInfo.end;
+    if (!cursorOverlaps) {
+      allDecorations.push({
+        from: dir.start,
+        to: dir.end,
+        decoration: Decoration.replace({
+          widget: new DirectiveWidget(dir),
+          inclusive: false,
+          block: false,
+        }),
+      });
     }
+  }
 
-    pos = tagInfo.end;
+  // Sort decorations by 'from' position
+  allDecorations.sort((a, b) => a.from - b.from);
+
+  // Add to builder
+  for (const spec of allDecorations) {
+    builder.add(spec.from, spec.to, spec.decoration);
   }
 
   return builder.finish();
 }
 
-export const markupExtension = (plugin: MarkupComposerPlugin) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const enhanceMarkdownExtension = (plugin: any) => {
   return Prec.highest(
     StateField.define<DecorationSet>({
       create(state) {
-        return buildDecorations(state, plugin);
+        return buildDecorations(state);
       },
       update(oldDecorations, tr) {
-        // Only update decorations if the document changed or selection changed.
-        // Even if selection changes, buildDecorations logic handles overlap checking.
-        // However, if the document structure didn't change and selection doesn't overlap existing widgets,
-        // we might not need to rebuild everything.
-        // But for simplicity and correctness (revealing widget on selection), we rebuild.
-        // The key performance optimization is in WidgetType.eq() to avoid DOM thrashing.
-
-        // Also check if editorLivePreviewField changed (Source Mode <-> Live Preview)
-        const oldMode = tr.startState.field(editorLivePreviewField);
-        const newMode = tr.state.field(editorLivePreviewField);
-
-        if (tr.docChanged || tr.selection || oldMode !== newMode) {
-          return buildDecorations(tr.state, plugin);
+        if (tr.docChanged || tr.selection) {
+          return buildDecorations(tr.state);
         }
         return oldDecorations;
       },

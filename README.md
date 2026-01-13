@@ -1,78 +1,84 @@
-# Obsidian Markup Composer
+# Obsidian Payload Helper
 
-Markup Composer 是一个为 [Obsidian](https://obsidian.md/) 设计的插件，旨在提供一个图形化界面（UI）来辅助编辑 HTML/XML 标签。它特别适合处理复杂的自定义标签结构，让你无需在源代码中手动处理繁琐的尖括号和属性格式。
+这是一个用于连接 Obsidian 与 Payload CMS 3.x+ 的双向同步插件。它支持 Markdown 文章的双向同步、图片资源的自动处理以及多站点管理。
 
-## ✨ 特性
+## 核心功能
 
-- **可视化编辑器**: 提供直观的表单界面来修改标签名、属性、子标签和内容。
-- **智能识别**: 在编辑模式下，自动识别光标所在位置的标签结构。
-- **阅读模式增强**: 在阅读模式下，自动将自定义标签（非标准 HTML 标签）渲染为美观的 UI 组件。
-- **点击即编**: 在阅读模式下，点击渲染后的标签头部即可直接唤起编辑器进行修改。
-- **结构化编辑**: 支持添加、删除和修改嵌套的子标签（如 `<attribute>` 标签）。
+- **双向同步**：
+  - **Push**: 将本地 Markdown 文章推送到 Payload CMS，自动处理图片上传和链接转换。
+  - **Pull**: 从 Payload CMS 拉取文章更新，自动下载图片并还原 Markdown 链接格式。
+- **多媒体管理**：
+  - 自动识别文章中的 `![[image.png]]` 引用。
+  - 基于 SHA-256 Hash 实现增量上传/下载，避免重复传输。
+  - 按站点隔离存储资源文件（如 `80_Assets/SiteName/`）。
+- **链接转换**：
+  - Obsidian WikiLink `[[slug]]` <-> Payload Internal Link `[Title](/articles/id)` 自动互转。
+- **多站点支持**：可配置多个 Payload CMS 实例（开发环境、生产环境等）。
 
-## 🚀 安装
+## 配置指南
 
-### 通过 BRAT 安装 (推荐用于测试版)
+1.  **安装插件**：启用插件后，进入设置页面。
+2.  **添加 App**：
+    - 点击 "Add App"。
+    - **App Name**: 给站点起个名字（如 `My Blog`）。
+    - **API Key**: Payload CMS 提供的 API Key (需要启用 API Key Auth)。
+    - **URL**: Payload CMS 的根地址（如 `http://localhost:3000`）。
+    - **Local Path**: 文章 Pull 下来后的默认存放目录（如 `40_Output/MyBlog`）。
+3.  **连接测试**：
+    - 点击 "Test" 按钮。插件会尝试连接 Payload 并获取 Collections 列表。
+    - 成功后，在 **Media Collection** 和 **Articles Collection** 下拉框中选择对应的集合（通常是 `media` 和 `articles`）。
 
-1. 安装 **Obsidian 42 - BRAT** 插件。
-2. 打开命令面板，运行 `BRAT: Add a beta plugin for testing`。
-3. 输入本仓库的 URL。
-4. 在设置中启用 **Markup Composer** 插件。
+## 使用指南
 
-### 手动安装
+### 1. 推送文章 (Push)
 
-1. 下载最新发布的 `main.js`, `manifest.json`, `styles.css` 文件。
-2. 将文件放入你的仓库目录 `.obsidian/plugins/obsidian-markup-composer/` 中。
-3. 重启 Obsidian 并在设置中启用插件。
+- 打开一篇 Markdown 文章。
+- **前置要求**：文章头部必须包含 `frontmatter`，且必须有 `slug` 字段。
+  ```yaml
+  ---
+  slug: my-awesome-post
+  title: 我的文章标题
+  ---
+  ```
+- **操作**：
+  - 打开命令面板 (`Ctrl/Cmd + P`)。
+  - 搜索并运行 `Push current file to Payload`。
+  - 选择目标 App。
+- **效果**：
+  - 插件会扫描文中的图片，上传未同步的图片。
+  - 将 Markdown 内容转换为 Payload 兼容格式并上传。
+  - 上传成功后，会自动在 frontmatter 中回写 `payload_id` 和 `last_synced` 时间。
 
-## 📖 使用指南
+### 2. 拉取文章 (Pull)
 
-### 编辑标签
+#### 单文件拉取
 
-1. **在编辑模式下**:
-   - 将光标放置在你想要编辑的 HTML/XML 标签上。
-   - 打开命令面板 (Ctrl/Cmd + P)。
-   - 运行命令: `Edit Markup Tag`。
-   - 在弹出的窗口中进行编辑，完成后点击 "Save"。
+- 打开本地已有的文章（需包含 `slug`）。
+- **操作**：
+  - 打开命令面板。
+  - 搜索并运行 `Pull current file from Payload`。
+  - 选择目标 App。
+- **效果**：
+  - 插件根据 `slug` 从服务器获取最新内容。
+  - 自动下载缺失的图片到 `80_Assets/{AppName}/` 目录。
+  - 更新本地文件内容。
 
-2. **在阅读模式下**:
-   - 插件会自动识别并美化自定义标签。
-   - 点击标签的标题栏（显示标签名和属性的部分）。
-   - 编辑器窗口将自动弹出。
+#### 批量拉取 (全量)
 
-### 编辑器界面说明
+- 进入插件设置页面。
+- 在对应 App 的配置卡片中，点击 **Sync** 按钮。
+- 插件将获取服务器上的前 100 篇文章（目前限制），并根据 `slug` 匹配本地文件进行更新或创建新文件。
 
-编辑器界面分为以下几个部分：
-- **Tag Name**: 修改主标签的名称。
-- **Attributes**: 添加、删除或修改主标签的属性（Key-Value 对）。
-- **Child Tags**: 管理嵌套的子标签（例如 `<custom-tag><child attr="val" /></custom-tag>`）。支持多层级结构。
-- **Content**: 编辑标签内部的文本内容（不包含被识别为子标签的部分）。
+### 3. 测试与调试
 
-## 🛠️ 开发
+- 插件内置了集成测试命令。
+- 在命令面板运行 `Run Payload Sync Tests`。
+- 查看开发者工具控制台 (Console) 获取详细的测试报告。
 
-如果你想对本项目进行贡献或自行构建：
+## 开发说明
 
-1. 克隆仓库:
-   ```bash
-   git clone https://github.com/yourusername/obsidian-markup-composer.git
-   cd obsidian-markup-composer
-   ```
-
-2. 安装依赖:
-   ```bash
-   npm install
-   ```
-
-3. 启动开发模式 (监听文件变化并自动构建):
-   ```bash
-   npm run dev
-   ```
-
-4. 构建生产版本:
-   ```bash
-   npm run build
-   ```
-
-## 📄 许可证
-
-MIT License
+- **技术栈**：TypeScript, Obsidian API.
+- **核心逻辑**：
+  - `src/utils/sync-engine.ts`: 同步核心引擎。
+  - `src/utils/payload-client.ts`: Payload API 客户端。
+  - `src/utils/cache.ts`: 本地缓存管理 (`sync-cache.json`)。

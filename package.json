@@ -1,8 +1,16 @@
 {
-    "name": "obsidian-markup-composer",
-    "version": "1.0.0",
-    "description": "Obsidian plugin to edit markup tags",
+    "name": "obsidian-payload-helper",
+    "version": "0.2.0",
+    "description": "用来和payloadcms系统交互的插件.",
     "main": "main.js",
+    "imports": {
+        "#*": [
+            "./src/*",
+            "./src/*.ts",
+            "./src/*/index.ts",
+            "./src/*/index.tsx"
+        ]
+    },
     "scripts": {
         "dev": "node esbuild.config.mjs",
         "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"

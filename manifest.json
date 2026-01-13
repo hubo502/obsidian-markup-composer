@@ -1,10 +1,10 @@
 {
-	"id": "obsidian-markup-composer",
-	"name": "Markup Composer",
-	"version": "1.0.0",
+	"id": "obsidian-payload-helper",
+	"name": "Payload Helper",
+	"version": "0.1.0",
 	"minAppVersion": "0.15.0",
-	"description": "A plugin to assist editing markup tags with a UI.",
-	"author": "Trae Assistant",
-	"authorUrl": "https://github.com/yourusername/obsidian-markup-composer",
+	"description": "用来和payloadcms系统交互的插件.",
+	"author": "Boris Bovsky",
+	"authorUrl": "https://github.com/hubo502/obsidian-payload-helper",
 	"isDesktopOnly": true
 }

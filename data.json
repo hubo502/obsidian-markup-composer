@@ -1,0 +1,169 @@
+{
+  "apps": [
+    {
+      "name": "darko",
+      "apiKey": "ef1e7693-54e0-484c-8f7b-c182d935bdd1",
+      "url": "http://localhost:3000",
+      "cachedCollections": [
+        {
+          "slug": "users",
+          "labels": {
+            "singular": "用户",
+            "plural": "用户"
+          }
+        },
+        {
+          "slug": "media",
+          "labels": {
+            "singular": "资源",
+            "plural": "资源"
+          }
+        },
+        {
+          "slug": "pages",
+          "labels": {
+            "singular": "页面",
+            "plural": "页面"
+          }
+        },
+        {
+          "slug": "articles",
+          "labels": {
+            "singular": "文章",
+            "plural": "文章"
+          }
+        },
+        {
+          "slug": "cases",
+          "labels": {
+            "singular": "案例",
+            "plural": "案例"
+          }
+        },
+        {
+          "slug": "bookmarks",
+          "labels": {
+            "singular": "书签",
+            "plural": "书签"
+          }
+        },
+        {
+          "slug": "categories",
+          "labels": {
+            "singular": "分类",
+            "plural": "分类"
+          }
+        },
+        {
+          "slug": "reusables",
+          "labels": {
+            "singular": "复用模块",
+            "plural": "复用模块"
+          }
+        },
+        {
+          "slug": "people",
+          "labels": {
+            "singular": "人员",
+            "plural": "人员"
+          }
+        },
+        {
+          "slug": "search",
+          "labels": {
+            "singular": "搜索结果",
+            "plural": "搜索结果"
+          }
+        },
+        {
+          "slug": "forms",
+          "labels": {
+            "singular": "表单",
+            "plural": "表单"
+          }
+        },
+        {
+          "slug": "form-submissions",
+          "labels": {
+            "singular": "表单提交",
+            "plural": "表单提交"
+          }
+        },
+        {
+          "slug": "redirects",
+          "labels": {
+            "singular": "Redirect",
+            "plural": "Redirects"
+          }
+        },
+        {
+          "slug": "sm-notes",
+          "labels": {
+            "singular": "笔记",
+            "plural": "笔记"
+          }
+        },
+        {
+          "slug": "payload-kv",
+          "labels": {
+            "singular": "Payload Kv",
+            "plural": "Payload Kvs"
+          }
+        },
+        {
+          "slug": "payload-jobs",
+          "labels": {
+            "singular": "Payload Job",
+            "plural": "Payload Jobs"
+          }
+        },
+        {
+          "slug": "payload-folders",
+          "labels": {
+            "singular": "Folder",
+            "plural": "Folders"
+          }
+        },
+        {
+          "slug": "payload-locked-documents",
+          "labels": {
+            "singular": "Payload Locked Document",
+            "plural": "Payload Locked Documents"
+          }
+        },
+        {
+          "slug": "payload-preferences",
+          "labels": {
+            "singular": "Payload Preference",
+            "plural": "Payload Preferences"
+          }
+        },
+        {
+          "slug": "payload-migrations",
+          "labels": {
+            "singular": "Payload Migration",
+            "plural": "Payload Migrations"
+          }
+        }
+      ],
+      "mediaCollection": "media",
+      "articleCollection": "articles",
+      "localPath": "40_Output/darko",
+      "lastSynced": 1768293973871,
+      "lastSyncStatus": "success",
+      "syncFields": [
+        "categories_title",
+        "meta.title",
+        "meta.description",
+        "year",
+        "intro",
+        "summary",
+        "subtitle",
+        "services_title",
+        "technologies_title",
+        "excerpt"
+      ]
+    }
+  ],
+  "timezone": "Asia/Shanghai"
+}

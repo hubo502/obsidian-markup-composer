@@ -1,0 +1,562 @@
+{
+  "darko": {
+    "media": {
+      "some-test-image.png": {
+        "hash": "8cbbb6180dc30812c5137597479048c42fc48d50e962240224eae6e56082a4a6",
+        "filename": "some-test-image.png"
+      },
+      "some-test-image.webp": {
+        "id": "160",
+        "hash": "1290b294419ed844fb0820dac5ccade60758ba1de44016aa5455cbde9f08d71b",
+        "filename": "some-test-image.webp"
+      },
+      "high-conversion-homepage-design.webp": {
+        "id": 159,
+        "hash": "0269f2240b9a16db970c07b7b97142370fb02e02b3238d5e1bcb7b7693e5869e",
+        "filename": "high-conversion-homepage-design.webp"
+      },
+      "Singapore-Design-System.webp": {
+        "id": "52",
+        "hash": "8ec1b163f59420c7d67bfa5e4568dd2f5841a2700d1972966800563d2d967d9c",
+        "filename": "Singapore-Design-System.webp"
+      },
+      "gogreen-components-2.webp": {
+        "id": "53",
+        "hash": "99bc45d3f3dacb38e8018c32b9bdf3436fa2abf26315c921f0c0336eaf726a1e",
+        "filename": "gogreen-components-2.webp"
+      },
+      "shadcn-ui-component.webp": {
+        "id": "54",
+        "hash": "5c5c4e82d1011aa46d6582d11bcef06c5790851bc9ba40e91e6bcc2347c2505a",
+        "filename": "shadcn-ui-component.webp"
+      },
+      "holokit-basic-1.webp": {
+        "id": "55",
+        "hash": "e463dccaf72c05e72a2a1257071c147d0c906ca3d6e68de086fdecab83eac2e3",
+        "filename": "holokit-basic-1.webp"
+      },
+      "nasa-storybook.webp": {
+        "id": "56",
+        "hash": "dd06f40bfedd6b7d3ba986ee30d8f9c661d1d8e012b5edcbc2ff78bae73afb29",
+        "filename": "nasa-storybook.webp"
+      },
+      "gogreen-foundations.webp": {
+        "id": "51",
+        "hash": "19e5f06c7fe0081149f39ca6eb410ab2b82def4475c1cd57d671dd1e5f8cf779",
+        "filename": "gogreen-foundations.webp"
+      },
+      "fallback_1.webp": {
+        "id": "49",
+        "hash": "68f07af4100baece4782b04e59783c9204499e138a63673fe7f0b8e9730d7c75",
+        "filename": "fallback_1.webp"
+      },
+      "slogan.svg": {
+        "id": "50",
+        "hash": "5c8dd8949bc1cc021b772282010c18afb3f41a1885cbfc9c89adafb2e66f4c8b",
+        "filename": "slogan.svg"
+      },
+      "redes-project-screenshot.webp": {
+        "id": 57,
+        "hash": "bc8e93cea5e683e4fff9a95149b25f39f0d5fe2919f9fc3e3f36bb9f6d819de2",
+        "filename": "redes-project-screenshot.webp"
+      },
+      "redes-design-system.webp": {
+        "id": 58,
+        "hash": "f7e96fe56f4ecb91cd61477bd86046744911c02d431da823a17be84033ca5705",
+        "filename": "redes-design-system.webp"
+      },
+      "redes-layout-2.webp": {
+        "id": 59,
+        "hash": "deb958c58ba7c9b476fdca7b8ea67f9a6e7feb4e98250e6abf5a5141aef5fcb4",
+        "filename": "redes-layout-2.webp"
+      },
+      "gogreen-moodboard.webp": {
+        "id": 60,
+        "hash": "9fa981c8fdca75edf1a088cadcd99937368f83bde5a2d10642ade0f055aa95dc",
+        "filename": "gogreen-moodboard.webp"
+      },
+      "primary-color-compare.webp": {
+        "id": 61,
+        "hash": "d10550e9d9eabce5510498a7ee57ebebbe2aac3be66ec8a87ae202ca613730a3",
+        "filename": "primary-color-compare.webp"
+      },
+      "gogreen-foundations-1.webp": {
+        "id": 62,
+        "hash": "748a251ce0fa6c2f4b94e536fd8f49d3ca3c9e38129bc84f38da54e6fb0d9090",
+        "filename": "gogreen-foundations-1.webp"
+      },
+      "gogreen-components.webp": {
+        "id": 63,
+        "hash": "ca0043f2a1307cf5b3a9de2513c8559bdc7786ef0029f516c07d7de81bec6533",
+        "filename": "gogreen-components.webp"
+      },
+      "gogreen-components-3.webp": {
+        "id": 64,
+        "hash": "e6346316df3b185c97872d5c02283c59c2e7f4b8e54fffeff2ec087f478ae73a",
+        "filename": "gogreen-components-3.webp"
+      },
+      "gogreen-patterns.webp": {
+        "id": 65,
+        "hash": "3613c6bd855c67f6739ba7e450fd3985f712cd8e889d09931d00a4b72552c781",
+        "filename": "gogreen-patterns.webp"
+      },
+      "gogreen-icons.webp": {
+        "id": 66,
+        "hash": "dd295374d94bab3baf5d7be8655abd5217363a6ed7e5d010f4def1e03fa91960",
+        "filename": "gogreen-icons.webp"
+      },
+      "gogreen-translate-main.webp": {
+        "id": 67,
+        "hash": "9784815f7cb999397b02f8e023cf4f6d58c4d279477834219638c5dbbbf89a37",
+        "filename": "gogreen-translate-main.webp"
+      },
+      "gogreen-seo.webp": {
+        "id": 68,
+        "hash": "150dfae60acac1edfd7a829683539b96b2613dd3999ca7e6baafaaa5d1134b7c",
+        "filename": "gogreen-seo.webp"
+      },
+      "gogreen-indexed-page.webp": {
+        "id": 69,
+        "hash": "43d7f7d2bec78ea2f055037321352106a7acfc6d67ecc916b3c9656e50e01e53",
+        "filename": "gogreen-indexed-page.webp"
+      },
+      "wireframe.webp": {
+        "id": 70,
+        "hash": "2fcf316ea0cfee0cbea049375fa72d122095ec3586b9cf592615627ef952d65a",
+        "filename": "wireframe.webp"
+      },
+      "holokit-moodboard.webp": {
+        "id": 71,
+        "hash": "55b6bf322e74d52c248dae1b7ccd696bc08961cea4080411decc58c62b708d2f",
+        "filename": "holokit-moodboard.webp"
+      },
+      "holokit-photo-moodboard.webp": {
+        "id": 72,
+        "hash": "4747122f48e353cd6582f9baffcbeb2cb877d2adecce765667f4f0296a5507b6",
+        "filename": "holokit-photo-moodboard.webp"
+      },
+      "holokit-basic-2.webp": {
+        "id": 73,
+        "hash": "c290b457b25431901f992207b4a1d537d5ed4b0866790a93405cfd4c2f78b7a9",
+        "filename": "holokit-basic-2.webp"
+      },
+      "holokit-design-system-1.webp": {
+        "id": 74,
+        "hash": "3003791badf2f4a386f24faf29740ce43329ded30afe17011a0fc60f18dd26d2",
+        "filename": "holokit-design-system-1.webp"
+      },
+      "bw-mockup.webp": {
+        "id": "75",
+        "hash": "c7edcd6e53a1a3376dd11fe37ba6baab13b7342282a5848704e38f34bb2f304c",
+        "filename": "bw-mockup.webp"
+      },
+      "reality-design-mockup.webp": {
+        "id": "76",
+        "hash": "7a32a7319ec09aaa356ae1f79b95fc916ff70fb0629250bfc7842ff5d2bc74b7",
+        "filename": "reality-design-mockup.webp"
+      },
+      "holokit-mockup-3.webp": {
+        "id": "77",
+        "hash": "bb148606c1c343a9857c841cc90aa7939c9ee48c9afcf7573466b5baf7ce54ec",
+        "filename": "holokit-mockup-3.webp"
+      },
+      "holokit-mockup-4.webp": {
+        "id": "78",
+        "hash": "854dbd68cd12c89ca36142933210cef0ca81504c7c1b3ba6819aea8075f98b82",
+        "filename": "holokit-mockup-4.webp"
+      },
+      "gogreen-mockup-2.webp": {
+        "id": "79",
+        "hash": "9dd2141d26fe9c431a4bf90491263de6baf53f4dcd9f2dac7ab497f353304375",
+        "filename": "gogreen-mockup-2.webp"
+      },
+      "gogreen-mockup-1.webp": {
+        "id": "80",
+        "hash": "819e1b10241bc455b30a46a849b307e81b78e4890751d2b1027e40b6ff0270a0",
+        "filename": "gogreen-mockup-1.webp"
+      },
+      "reality-design-mockup-3.webp": {
+        "id": "81",
+        "hash": "509cafd018c48027bc8d01f930d6bab0c13e5028031fe6d80f8121cc8c203191",
+        "filename": "reality-design-mockup-3.webp"
+      },
+      "reality-design-mockup-1.webp": {
+        "id": "82",
+        "hash": "a9157f0ed5ca7563d8cb0c07ba4776c03028da2f8fdbde168511297d4c2ca1b9",
+        "filename": "reality-design-mockup-1.webp"
+      },
+      "reality-design-mockup-2.webp": {
+        "id": "83",
+        "hash": "b292b2cc58aeb7212fee4fe777e8c990e5904e4ab6170c885830c39d75cfa3f7",
+        "filename": "reality-design-mockup-2.webp"
+      },
+      "bw-mockup-2.webp": {
+        "id": "84",
+        "hash": "889e82286109797017cccddeeb93dc9f187654965c7dff82f6508ba0f29e7b91",
+        "filename": "bw-mockup-2.webp"
+      },
+      "bw-mockup-1.webp": {
+        "id": "85",
+        "hash": "46a3062336cee9dd36536ef85e559f521708c1ccc4e6999cef037bf88e853da9",
+        "filename": "bw-mockup-1.webp"
+      },
+      "holokit-mockup-1.webp": {
+        "id": "86",
+        "hash": "cf5a1a3042a7b45e1ecbb23efa60adc048f2ba0489302ac915a8945d41c27258",
+        "filename": "holokit-mockup-1.webp"
+      },
+      "cover-bewin.webp": {
+        "id": "87",
+        "hash": "0142c05d557bb4b929366b1f0be41de95c9f9fbde85257d940704c4df5851f78",
+        "filename": "cover-bewin.webp"
+      },
+      "cover-gogreen.webp": {
+        "id": "88",
+        "hash": "43d2f782452cd621b419b9a69119c285ab935fcc2c01bde6be1f0e73f54d601e",
+        "filename": "cover-gogreen.webp"
+      },
+      "cover-holokit.webp": {
+        "id": "89",
+        "hash": "5f06db63abf0103fe679f30d0b6a7e8caa6213ad14574608b5fe2a47efd32f37",
+        "filename": "cover-holokit.webp"
+      },
+      "cover-reality-design.webp": {
+        "id": "90",
+        "hash": "685f64e3d6153246aa00fa48e4b92486ea5aee6ee50c3f3bdadf33d91ab8cb5e",
+        "filename": "cover-reality-design.webp"
+      },
+      "demo-bewin.mp4": {
+        "id": "91",
+        "hash": "a64b4e642e170f4bcdcf4635cafb70acee8caa39c3706081a260d0bc8a293899",
+        "filename": "demo-bewin.mp4"
+      },
+      "demo-gogreen.mp4": {
+        "id": "92",
+        "hash": "f6044befd6cabfbe3cf4e4f4e7e72e3f49484854cf647bcf45b855f1895b570b",
+        "filename": "demo-gogreen.mp4"
+      },
+      "demo-holokit.mp4": {
+        "id": "93",
+        "hash": "0dcea9dc8aab6eaa8fbe5bd60d13a943a2ebac2918661e01471df398ad58d992",
+        "filename": "demo-holokit.mp4"
+      },
+      "demo-reality-design.mp4": {
+        "id": "94",
+        "hash": "aed3cadd6d9a42b4670c609a11fa562be05374dfebe713e0b8dab98dda87471a",
+        "filename": "demo-reality-design.mp4"
+      },
+      "placeholder4-1.webp": {
+        "id": "95",
+        "hash": "6c013a9a3fdd88cb54fa25d82ab4b3b1147297f980fc322103bfabb19b8cade3",
+        "filename": "placeholder4-1.webp"
+      },
+      "c740d8780c30456181a7fb9d409531cd~tplv-tb4s082cfz-aigc_resize_2400_2400.webp": {
+        "id": "96",
+        "hash": "a129b89e7e7d4c7123f6ba6e8a6020474dc789112c6894885da86b0190824c13",
+        "filename": "c740d8780c30456181a7fb9d409531cd~tplv-tb4s082cfz-aigc_resize_2400_2400.webp"
+      },
+      "test2.webp": {
+        "id": "101",
+        "hash": "16ea1862667e246e024672be6437a6b5037d172fadd2c00247eb755eaf032ed7",
+        "filename": "test2.webp"
+      },
+      "embed-media-104.webp": {
+        "id": "103",
+        "hash": "ca0a450cc0d5211a486b9d8bbaa92d0a8b2702ef8a0379283506b9f95246841f",
+        "filename": "embed-media-104.webp"
+      },
+      "portrait.webp": {
+        "id": "104",
+        "hash": "8bb4a1f19dbf9fff02f4d52e3266f80674c1fa8c005b00cfd8b46c7743689b7d",
+        "filename": "portrait.webp"
+      },
+      "embed-media-105.webp": {
+        "id": "105",
+        "hash": "0a7f623ea0291bba01b32250e01724430ae95af64b94f25550a9e6760d2aca1b",
+        "filename": "embed-media-105.webp"
+      },
+      "testimonial.webp": {
+        "id": "106",
+        "hash": "c3f3198be59c1e10a3027ea1ecf62743fac84e3220ce548666649915834a37f7",
+        "filename": "testimonial.webp"
+      },
+      "generated-1766049743724.webp": {
+        "id": "107",
+        "hash": "53bb7f69337062eddf4fb65f2b4d111f4dcd32179eb0c65534151e48f3cb500b",
+        "filename": "generated-1766049743724.webp"
+      },
+      "generated-1766050797939.webp": {
+        "id": "108",
+        "hash": "e41251171f6182e438807cf92b4221c95ed907e13a8c5e4d9f5357e715216ece",
+        "filename": "generated-1766050797939.webp"
+      },
+      "generated-1766054166480.webp": {
+        "id": "109",
+        "hash": "97325a6a6c469c885965b221564aaf602792ce07dddcaac7380bb2ad303c305e",
+        "filename": "generated-1766054166480.webp"
+      },
+      "generated-1766054570880.webp": {
+        "id": "111",
+        "hash": "baaf0aef98c22bffe22eeaf728c89a8c792f8d59736f2b6a7e9f36b8134c555d",
+        "filename": "generated-1766054570880.webp"
+      },
+      "generated-1766055186697.webp": {
+        "id": "113",
+        "hash": "df7247f74a8a15c6fd63cd2bb34564c835002c3f0b80f179d4bdd63f294fa50b",
+        "filename": "generated-1766055186697.webp"
+      },
+      "generated-1766055680493.webp": {
+        "id": "114",
+        "hash": "553545bf11b53c5c3b0e46edb32cb3b156ee79a2433ada808278a1c404067e3a",
+        "filename": "generated-1766055680493.webp"
+      },
+      "generated-1766055890369.webp": {
+        "id": "115",
+        "hash": "e18a1e7fe932ab9bb9d99fbdfe05d89cc5c3898462b9f3f01b6cfbbfe08431cd",
+        "filename": "generated-1766055890369.webp"
+      },
+      "generated-1766056012145.webp": {
+        "id": "116",
+        "hash": "d8f7a41da46029be470772d7fcc5e312374dc5f3fa6e7a6f8e40af9209bfa198",
+        "filename": "generated-1766056012145.webp"
+      },
+      "generated-1766057201551.webp": {
+        "id": "120",
+        "hash": "d7b6b75e75e022915a7c730c6e90036e13fd60908e6c123bb72a4875098278b4",
+        "filename": "generated-1766057201551.webp"
+      },
+      "generated-1766057405774.webp": {
+        "id": "121",
+        "hash": "1a07c302d60efef5c6965aed9f5b5f9ae3d6746b310e32c7b5945a6de76dffd1",
+        "filename": "generated-1766057405774.webp"
+      },
+      "generated-1766057613296.webp": {
+        "id": "122",
+        "hash": "e06f77d94279e6ac03ed147342e9af199e2e7d03a301ab17d2944658bfd8ae3e",
+        "filename": "generated-1766057613296.webp"
+      },
+      "generated-1766057669710.webp": {
+        "id": "123",
+        "hash": "aa1dc9972b7cd85bcbdeb634123b6353b02f592d28dabc522c801796a5934c96",
+        "filename": "generated-1766057669710.webp"
+      },
+      "generated-1766057913827.webp": {
+        "id": "125",
+        "hash": "1df9665183df8dbddee636a5e21dcaddd1d63f8006d9f3bbed35721846f9631e",
+        "filename": "generated-1766057913827.webp"
+      },
+      "generated-1766058026415.webp": {
+        "id": "126",
+        "hash": "642929815e89fc0f6c38a8cdf199a00b8d199e99371236cce833eb6093798594",
+        "filename": "generated-1766058026415.webp"
+      },
+      "generated-1766058346857.webp": {
+        "id": "127",
+        "hash": "b445d08ab3ca725a60db983da817ed70586d39cd6426f55b91fa4f48a3dfbcd3",
+        "filename": "generated-1766058346857.webp"
+      },
+      "generated-1766058474252.webp": {
+        "id": "128",
+        "hash": "e14476756de799ce558063871d67c599e282afef01a294549683fa8f3a0cf310",
+        "filename": "generated-1766058474252.webp"
+      },
+      "generated-1766064320070.webp": {
+        "id": "130",
+        "hash": "86c87887657dfceca5153d784f5af12013f5a4d09c9e5d4431b6507a8d797877",
+        "filename": "generated-1766064320070.webp"
+      },
+      "generated-1766072370612.webp": {
+        "id": "132",
+        "hash": "1e9e8f9967adeaa79d0cbddc7d13e13ddbbfca87fb0bd946773f5bcc57c374b3",
+        "filename": "generated-1766072370612.webp"
+      },
+      "generated-1766075836618.webp": {
+        "id": "133",
+        "hash": "71557720bdacdf07b94a9f01fc1571120738d2e173df7662d311c62b6ebf5f04",
+        "filename": "generated-1766075836618.webp"
+      },
+      "generated-1766076032977.webp": {
+        "id": "134",
+        "hash": "cf205ce6dba4415d206ba7ec71a168dca4c90f207398311a7bdba3c1f3132b6a",
+        "filename": "generated-1766076032977.webp"
+      },
+      "generated-1766076118508.webp": {
+        "id": "135",
+        "hash": "2e0f137f04ca67d7ba97c21cd3b7056bd5b0f0361af0d12bd0c4fb9904a4121b",
+        "filename": "generated-1766076118508.webp"
+      },
+      "generated-1766076204201.webp": {
+        "id": "136",
+        "hash": "b79b78e224a34e50a34f594a591af7b721e4b7632850d85038921a6e077a03e6",
+        "filename": "generated-1766076204201.webp"
+      },
+      "generated-1766076276039.webp": {
+        "id": "137",
+        "hash": "34afe5061c3deba75b0256fca0b9e1abd110d820e56fad0e278c13da09c1b14f",
+        "filename": "generated-1766076276039.webp"
+      },
+      "generated-1766076454947.webp": {
+        "id": "138",
+        "hash": "030c7ca948928c0149c553c9d8adbdb70ea04fd507f965bb5d7cb3ee44add413",
+        "filename": "generated-1766076454947.webp"
+      },
+      "generated-1766076544348.webp": {
+        "id": "139",
+        "hash": "b4c80cc49e22d0687dd7e10221b631efa2fc26f38581dc2e04f70196a3705f26",
+        "filename": "generated-1766076544348.webp"
+      },
+      "generated-1766078966536.webp": {
+        "id": "146",
+        "hash": "813614a1558369e638658c4d24429ffee83196ae7136e828ac265957f5e87f5d",
+        "filename": "generated-1766078966536.webp"
+      },
+      "regenerated-1766126028206.webp": {
+        "id": "147",
+        "hash": "439ecba76015fa02edfa032d0af1ebffe975a8961af9a8526e4ae546eac6e02a",
+        "filename": "regenerated-1766126028206.webp"
+      },
+      "ai-generated-1224.webp": {
+        "id": "151",
+        "hash": "3fe8aaf257922d9ab7097a21d00350aa0577e91a6e7f64a24b98911d994a8c77",
+        "filename": "ai-generated-1224.webp"
+      },
+      "modular-web-design-lego-metaphor-1766130498143.webp": {
+        "id": "152",
+        "hash": "48dff4106ae928b71afb451993f5a76453d7d44931a712f4883dea33f33db615",
+        "filename": "modular-web-design-lego-metaphor-1766130498143.webp"
+      },
+      "design-system-metaphor.webp": {
+        "id": "153",
+        "hash": "0718337ee0742548f191133b11e7a71f5b36573cb3b949e2dd6710a7b21dee4f",
+        "filename": "design-system-metaphor.webp"
+      },
+      "efficient_brand_website.webp": {
+        "id": "154",
+        "hash": "4e1d7b1820fb9dc9ecc5f63152ddb9a3ebfb441d1e9ddf6ecc0b2fc95a47f96f",
+        "filename": "efficient_brand_website.webp"
+      },
+      "domain_name_hierarchy_metaphor-1766132140859.webp": {
+        "id": "155",
+        "hash": "eace2eb09ce4a74d6087992d574c97d5d9cc7084b9d3b69a716aa8006ec8e2a6",
+        "filename": "domain_name_hierarchy_metaphor-1766132140859.webp"
+      },
+      "service_page_metaphor.webp": {
+        "id": "156",
+        "hash": "6f4e0ac0137ef95a343144074da5ef523e18d18638af81520c0fef4bf297cf22",
+        "filename": "service_page_metaphor.webp"
+      },
+      "domain-basics-guide-1766134084889.webp": {
+        "id": "157",
+        "hash": "6ea3d0d65318937851f6c8efc0a6e77b16e0e1bd629018995d5139e489c0f97e",
+        "filename": "domain-basics-guide-1766134084889.webp"
+      },
+      "high-conversion-homepage-design-1766134152636.webp": {
+        "id": "158",
+        "hash": "854e6ec60f18aa0350a552f2029efe10defd8412f20e04d98dc8e2e6089941a9",
+        "filename": "high-conversion-homepage-design-1766134152636.webp"
+      }
+    },
+    "articles": {
+      "first-article-sync-test": {
+        "id": 11,
+        "last_sync_time": 1768294225906,
+        "slug": "first-article-sync-test"
+      },
+      "convert-test": {
+        "id": 12,
+        "last_sync_time": 1768294225461,
+        "slug": "convert-test"
+      },
+      "choose-domain": {
+        "id": 5,
+        "last_sync_time": 1768294423439,
+        "slug": "choose-domain"
+      },
+      "what-is-modular-design": {
+        "id": 9,
+        "last_sync_time": 1768294226784,
+        "slug": "what-is-modular-design"
+      },
+      "about-page-design-guide": {
+        "id": 8,
+        "last_sync_time": 1768294227198,
+        "slug": "about-page-design-guide"
+      },
+      "what-is-design-system": {
+        "id": 7,
+        "last_sync_time": 1768294227638,
+        "slug": "what-is-design-system"
+      },
+      "website-strategy-for-smes": {
+        "id": 6,
+        "last_sync_time": 1768294228018,
+        "slug": "website-strategy-for-smes"
+      },
+      "service-page-design-guide": {
+        "id": 4,
+        "last_sync_time": 1768294228788,
+        "slug": "service-page-design-guide"
+      },
+      "homepage-design-guide": {
+        "id": 3,
+        "last_sync_time": 1768294229159,
+        "slug": "homepage-design-guide"
+      },
+      "citation-test": {
+        "id": 13,
+        "last_sync_time": 1768294225093,
+        "slug": "citation-test"
+      },
+      "blog-content-test": {
+        "id": 10,
+        "last_sync_time": 1768294316005,
+        "slug": "blog-content-test"
+      },
+      "bewin": {
+        "id": 4,
+        "last_sync_time": 1768294229543,
+        "slug": "bewin"
+      },
+      "reality-design-lab": {
+        "id": 3,
+        "last_sync_time": 1768294232222,
+        "slug": "reality-design-lab"
+      },
+      "gogreentableware": {
+        "id": 2,
+        "last_sync_time": 1768294240328,
+        "slug": "gogreentableware"
+      },
+      "holokit": {
+        "id": 1,
+        "last_sync_time": 1768294243596,
+        "slug": "holokit"
+      },
+      "block-params-test": {
+        "id": 14,
+        "last_sync_time": 1768294243996,
+        "slug": "block-params-test"
+      },
+      "page-test": {
+        "id": 13,
+        "last_sync_time": 1768294244354,
+        "slug": "page-test"
+      },
+      "cases": {
+        "id": 11,
+        "last_sync_time": 1768294244729,
+        "slug": "cases"
+      },
+      "blog": {
+        "id": 10,
+        "last_sync_time": 1768294245106,
+        "slug": "blog"
+      },
+      "home": {
+        "id": 9,
+        "last_sync_time": 1768294245490,
+        "slug": "home"
+      }
+    }
+  }
+}

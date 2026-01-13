@@ -1,0 +1,661 @@
+{
+    "titleToDoc": {
+        "引用测试": {
+            "id": 13,
+            "relationTo": "articles"
+        },
+        "转换测试文章": {
+            "id": 12,
+            "relationTo": "articles"
+        },
+        "一篇文章测试更新了标题": {
+            "id": 11,
+            "relationTo": "articles"
+        },
+        "博客内容测试": {
+            "id": 10,
+            "relationTo": "articles"
+        },
+        "模块化思维： 减少网站开发成本的利器！": {
+            "id": 9,
+            "relationTo": "articles"
+        },
+        "「关于我们」页面设计指南： 展示文化与优势，增强品牌信任，吸引客户与人才": {
+            "id": 8,
+            "relationTo": "articles"
+        },
+        "解密设计系统： 如何在网站建设过程中提升一致性与效率": {
+            "id": 7,
+            "relationTo": "articles"
+        },
+        "如何制定适合中小企业的高效网站建设策略？  ": {
+            "id": 6,
+            "relationTo": "articles"
+        },
+        "如何用域名提升品牌影响力？ 从选择到注册的全流程解析": {
+            "id": 5,
+            "relationTo": "articles"
+        },
+        "「服务」页面设计指南： 清晰传达服务优势，建立信任，促成客户转化": {
+            "id": 4,
+            "relationTo": "articles"
+        },
+        "「网站首页」页面设计指南： 视觉吸引，传达品牌，优化体验，促成转化": {
+            "id": 3,
+            "relationTo": "articles"
+        },
+        "Bewin.ai": {
+            "id": 4,
+            "relationTo": "cases"
+        },
+        "Reality Design Lab": {
+            "id": 3,
+            "relationTo": "cases"
+        },
+        "GoGreenTableware": {
+            "id": 2,
+            "relationTo": "cases"
+        },
+        "Holokit": {
+            "id": 1,
+            "relationTo": "cases"
+        },
+        "block params test": {
+            "id": 14,
+            "relationTo": "pages"
+        },
+        "page-test": {
+            "id": 13,
+            "relationTo": "pages"
+        },
+        "最新案例 ": {
+            "id": 11,
+            "relationTo": "pages"
+        },
+        "博客": {
+            "id": 10,
+            "relationTo": "pages"
+        },
+        "首页": {
+            "id": 9,
+            "relationTo": "pages"
+        }
+    },
+    "idToMedia": {
+        "49": {
+            "url": "/api/media/file/fallback_1.webp",
+            "alt": "占位图",
+            "filename": "fallback_1.webp",
+            "relationTo": "media"
+        },
+        "50": {
+            "url": "/api/media/file/slogan.svg",
+            "alt": "宣传口号",
+            "filename": "slogan.svg",
+            "relationTo": "media"
+        },
+        "51": {
+            "url": "/api/media/file/gogreen-foundations.webp",
+            "alt": "GoGreen 设计基础规范",
+            "filename": "gogreen-foundations.webp",
+            "caption": "设计基础规范定义",
+            "relationTo": "media"
+        },
+        "52": {
+            "url": "/api/media/file/Singapore-Design-System.webp",
+            "alt": "新加坡政府项目的设计系统规范",
+            "filename": "Singapore-Design-System.webp",
+            "caption": "新加坡政府项目的设计系统规范：从细节到整体，定义了基础元素、组件、模式、布局、模板的样式规范，保证了网站的整体一致性，增强识别度。",
+            "relationTo": "media"
+        },
+        "53": {
+            "url": "/api/media/file/gogreen-components-2.webp",
+            "alt": "视觉规范定义：卡片模块设计",
+            "filename": "gogreen-components-2.webp",
+            "caption": "卡片模块设计规范示意图",
+            "relationTo": "media"
+        },
+        "54": {
+            "url": "/api/media/file/shadcn-ui-component.webp",
+            "alt": "Shadecn日期选择组件",
+            "filename": "shadcn-ui-component.webp",
+            "caption": "日期选择组件",
+            "relationTo": "media"
+        },
+        "55": {
+            "url": "/api/media/file/holokit-basic-1.webp",
+            "alt": "设计规范：基础元素",
+            "filename": "holokit-basic-1.webp",
+            "caption": "基础元素的设计规范示意图",
+            "relationTo": "media"
+        },
+        "56": {
+            "url": "/api/media/file/nasa-storybook.webp",
+            "alt": "NASA Storybook",
+            "filename": "nasa-storybook.webp",
+            "caption": "NASA使用Storybook对设计系统进行管理示意图",
+            "relationTo": "media"
+        },
+        "57": {
+            "url": "/api/media/file/redes-project-screenshot.webp",
+            "alt": "Reality Design Lab实验项目截图",
+            "filename": "redes-project-screenshot.webp",
+            "caption": "实验室项目风格差异大，使用简洁的黑白配色以最大化突出项目核心内容 \n© Reality Design Lab",
+            "relationTo": "media"
+        },
+        "58": {
+            "url": "/api/media/file/redes-design-system.webp",
+            "alt": "Reality Design Lab 网站设计基础规范",
+            "filename": "redes-design-system.webp",
+            "caption": "网站整体没有太多视觉细节，定义好基础规范即可",
+            "relationTo": "media"
+        },
+        "59": {
+            "url": "/api/media/file/redes-layout-2.webp",
+            "alt": "Reality Design Lab 内容样式规范定义",
+            "filename": "redes-layout-2.webp",
+            "caption": "文章内容样式定义",
+            "relationTo": "media"
+        },
+        "60": {
+            "url": "/api/media/file/gogreen-moodboard.webp",
+            "alt": "GoGreenTableware网站设计，情绪板研究",
+            "filename": "gogreen-moodboard.webp",
+            "caption": "情绪板研究",
+            "relationTo": "media"
+        },
+        "61": {
+            "url": "/api/media/file/primary-color-compare.webp",
+            "alt": "灰色系对比示意图",
+            "filename": "primary-color-compare.webp",
+            "caption": "Slate 色系偏蓝，与其他灰色系相比洁净度较高",
+            "relationTo": "media"
+        },
+        "62": {
+            "url": "/api/media/file/gogreen-foundations-1.webp",
+            "alt": "GoGreenTableware设计基础规范",
+            "filename": "gogreen-foundations-1.webp",
+            "caption": "设计基础规范定义",
+            "relationTo": "media"
+        },
+        "63": {
+            "url": "/api/media/file/gogreen-components.webp",
+            "alt": "GoGreenTableware组件规范定义",
+            "filename": "gogreen-components.webp",
+            "caption": "组件规范定义",
+            "relationTo": "media"
+        },
+        "64": {
+            "url": "/api/media/file/gogreen-components-3.webp",
+            "alt": "Gogreentableware组件规范定义示意图",
+            "filename": "gogreen-components-3.webp",
+            "caption": "组件规范定义",
+            "relationTo": "media"
+        },
+        "65": {
+            "url": "/api/media/file/gogreen-patterns.webp",
+            "alt": "Gogreentableware模块规范定义示意图",
+            "filename": "gogreen-patterns.webp",
+            "caption": "模块规范定义",
+            "relationTo": "media"
+        },
+        "66": {
+            "url": "/api/media/file/gogreen-icons.webp",
+            "alt": "Gogreentableware图标规范定义示意图",
+            "filename": "gogreen-icons.webp",
+            "caption": "图标整理，对色彩和高度进行规范化处理",
+            "relationTo": "media"
+        },
+        "67": {
+            "url": "/api/media/file/gogreen-translate-main.webp",
+            "alt": "Gogreentableware后台系统翻译主界面",
+            "filename": "gogreen-translate-main.webp",
+            "caption": "翻译主界面",
+            "relationTo": "media"
+        },
+        "68": {
+            "url": "/api/media/file/gogreen-seo.webp",
+            "alt": "Gogreentableware的lighthouse评分示意图",
+            "filename": "gogreen-seo.webp",
+            "caption": "使用Lighthouse修复潜在SEO问题",
+            "relationTo": "media"
+        },
+        "69": {
+            "url": "/api/media/file/gogreen-indexed-page.webp",
+            "alt": "Gogreentableware收录页面趋势",
+            "filename": "gogreen-indexed-page.webp",
+            "caption": "Google 收录页面增长趋势",
+            "relationTo": "media"
+        },
+        "70": {
+            "url": "/api/media/file/wireframe.webp",
+            "alt": "GoGreenTableware 视觉设计原型示意",
+            "filename": "wireframe.webp",
+            "caption": "使用在线设计工具绘制原型图，降低沟通成本",
+            "relationTo": "media"
+        },
+        "71": {
+            "url": "/api/media/file/holokit-moodboard.webp",
+            "alt": "网站设计风格参考",
+            "filename": "holokit-moodboard.webp",
+            "caption": "设计风格参考",
+            "relationTo": "media"
+        },
+        "72": {
+            "url": "/api/media/file/holokit-photo-moodboard.webp",
+            "alt": "照片情绪板",
+            "filename": "holokit-photo-moodboard.webp",
+            "caption": "照片情绪板",
+            "relationTo": "media"
+        },
+        "73": {
+            "url": "/api/media/file/holokit-basic-2.webp",
+            "alt": "设计系统 - 基础样式定义",
+            "filename": "holokit-basic-2.webp",
+            "caption": "设计系统 - 基础样式定义",
+            "relationTo": "media"
+        },
+        "74": {
+            "url": "/api/media/file/holokit-design-system-1.webp",
+            "alt": "页面模块定义",
+            "filename": "holokit-design-system-1.webp",
+            "caption": "页面模块定义",
+            "relationTo": "media"
+        },
+        "75": {
+            "url": "/api/media/file/bw-mockup.webp",
+            "alt": "Bewin 案例展示1",
+            "filename": "bw-mockup.webp",
+            "relationTo": "media"
+        },
+        "76": {
+            "url": "/api/media/file/reality-design-mockup.webp",
+            "alt": "Reality Design Lab 案例展示",
+            "filename": "reality-design-mockup.webp",
+            "relationTo": "media"
+        },
+        "77": {
+            "url": "/api/media/file/holokit-mockup-3.webp",
+            "alt": "Holokit案例展示3",
+            "filename": "holokit-mockup-3.webp",
+            "relationTo": "media"
+        },
+        "78": {
+            "url": "/api/media/file/holokit-mockup-4.webp",
+            "alt": "Holokit案例展示4",
+            "filename": "holokit-mockup-4.webp",
+            "relationTo": "media"
+        },
+        "79": {
+            "url": "/api/media/file/gogreen-mockup-2.webp",
+            "alt": "Gogreentableware 案例展示2",
+            "filename": "gogreen-mockup-2.webp",
+            "relationTo": "media"
+        },
+        "80": {
+            "url": "/api/media/file/gogreen-mockup-1.webp",
+            "alt": "Gogreentableware 案例展示1",
+            "filename": "gogreen-mockup-1.webp",
+            "relationTo": "media"
+        },
+        "81": {
+            "url": "/api/media/file/reality-design-mockup-3.webp",
+            "alt": "reality design lab案例展示3",
+            "filename": "reality-design-mockup-3.webp",
+            "relationTo": "media"
+        },
+        "82": {
+            "url": "/api/media/file/reality-design-mockup-1.webp",
+            "alt": "reality design lab案例展示2",
+            "filename": "reality-design-mockup-1.webp",
+            "relationTo": "media"
+        },
+        "83": {
+            "url": "/api/media/file/reality-design-mockup-2.webp",
+            "alt": "Reality design lab 案例展示1",
+            "filename": "reality-design-mockup-2.webp",
+            "relationTo": "media"
+        },
+        "84": {
+            "url": "/api/media/file/bw-mockup-2.webp",
+            "alt": "Bewin案例展示2",
+            "filename": "bw-mockup-2.webp",
+            "relationTo": "media"
+        },
+        "85": {
+            "url": "/api/media/file/bw-mockup-1.webp",
+            "alt": "Bewin案例展示1",
+            "filename": "bw-mockup-1.webp",
+            "relationTo": "media"
+        },
+        "86": {
+            "url": "/api/media/file/holokit-mockup-1.webp",
+            "alt": "Holokit案例展示1",
+            "filename": "holokit-mockup-1.webp",
+            "relationTo": "media"
+        },
+        "87": {
+            "url": "/api/media/file/cover-bewin.webp",
+            "alt": "网站设计案例研究 | Bewin",
+            "filename": "cover-bewin.webp",
+            "relationTo": "media"
+        },
+        "88": {
+            "url": "/api/media/file/cover-gogreen.webp",
+            "alt": "网站设计案例研究 | GoGreenTableware",
+            "filename": "cover-gogreen.webp",
+            "relationTo": "media"
+        },
+        "89": {
+            "url": "/api/media/file/cover-holokit.webp",
+            "alt": "网站设计案例研究 | HoloKit",
+            "filename": "cover-holokit.webp",
+            "relationTo": "media"
+        },
+        "90": {
+            "url": "/api/media/file/cover-reality-design.webp",
+            "alt": "网站设计案例研究 | Reality Design Lab",
+            "filename": "cover-reality-design.webp",
+            "relationTo": "media"
+        },
+        "91": {
+            "url": "/api/media/file/demo-bewin.mp4",
+            "alt": "网站设计案例研究 | Bewin 首页截图",
+            "filename": "demo-bewin.mp4",
+            "relationTo": "media"
+        },
+        "92": {
+            "url": "/api/media/file/demo-gogreen.mp4",
+            "alt": "网站设计案例研究 | GoGreenTableware 首页截图",
+            "filename": "demo-gogreen.mp4",
+            "relationTo": "media"
+        },
+        "93": {
+            "url": "/api/media/file/demo-holokit.mp4",
+            "alt": "网站设计案例研究 | HoloKit 首页截图",
+            "filename": "demo-holokit.mp4",
+            "relationTo": "media"
+        },
+        "94": {
+            "url": "/api/media/file/demo-reality-design.mp4",
+            "alt": "网站设计案例研究 | Reality Design Lab 首页截图",
+            "filename": "demo-reality-design.mp4",
+            "relationTo": "media"
+        },
+        "95": {
+            "url": "/api/media/file/placeholder4-1.webp",
+            "alt": "placeholder",
+            "filename": "placeholder4-1.webp",
+            "relationTo": "media"
+        },
+        "96": {
+            "url": "/api/media/file/c740d8780c30456181a7fb9d409531cd~tplv-tb4s082cfz-aigc_resize_2400_2400.webp",
+            "alt": "avatar_placeholder",
+            "filename": "c740d8780c30456181a7fb9d409531cd~tplv-tb4s082cfz-aigc_resize_2400_2400.webp",
+            "relationTo": "media"
+        },
+        "101": {
+            "url": "/api/media/file/test2.webp",
+            "alt": "t",
+            "filename": "test2.webp",
+            "relationTo": "media"
+        },
+        "103": {
+            "url": "/api/media/file/embed-media-104.webp",
+            "alt": "test desk",
+            "filename": "embed-media-104.webp",
+            "relationTo": "media"
+        },
+        "104": {
+            "url": "/api/media/file/portrait.webp",
+            "alt": "portrait",
+            "filename": "portrait.webp",
+            "relationTo": "media"
+        },
+        "105": {
+            "url": "/api/media/file/embed-media-105.webp",
+            "alt": "service-minicards",
+            "filename": "embed-media-105.webp",
+            "relationTo": "media"
+        },
+        "106": {
+            "url": "/api/media/file/testimonial.webp",
+            "alt": "testimonial",
+            "filename": "testimonial.webp",
+            "relationTo": "media"
+        },
+        "107": {
+            "url": "/api/media/file/generated-1766049743724.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766049743724.webp",
+            "relationTo": "media"
+        },
+        "108": {
+            "url": "/api/media/file/generated-1766050797939.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766050797939.webp",
+            "relationTo": "media"
+        },
+        "109": {
+            "url": "/api/media/file/generated-1766054166480.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766054166480.webp",
+            "relationTo": "media"
+        },
+        "111": {
+            "url": "/api/media/file/generated-1766054570880.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766054570880.webp",
+            "relationTo": "media"
+        },
+        "113": {
+            "url": "/api/media/file/generated-1766055186697.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766055186697.webp",
+            "relationTo": "media"
+        },
+        "114": {
+            "url": "/api/media/file/generated-1766055680493.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766055680493.webp",
+            "relationTo": "media"
+        },
+        "115": {
+            "url": "/api/media/file/generated-1766055890369.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766055890369.webp",
+            "relationTo": "media"
+        },
+        "116": {
+            "url": "/api/media/file/generated-1766056012145.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766056012145.webp",
+            "relationTo": "media"
+        },
+        "120": {
+            "url": "/api/media/file/generated-1766057201551.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766057201551.webp",
+            "relationTo": "media"
+        },
+        "121": {
+            "url": "/api/media/file/generated-1766057405774.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766057405774.webp",
+            "relationTo": "media"
+        },
+        "122": {
+            "url": "/api/media/file/generated-1766057613296.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766057613296.webp",
+            "relationTo": "media"
+        },
+        "123": {
+            "url": "/api/media/file/generated-1766057669710.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766057669710.webp",
+            "relationTo": "media"
+        },
+        "125": {
+            "url": "/api/media/file/generated-1766057913827.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766057913827.webp",
+            "relationTo": "media"
+        },
+        "126": {
+            "url": "/api/media/file/generated-1766058026415.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766058026415.webp",
+            "relationTo": "media"
+        },
+        "127": {
+            "url": "/api/media/file/generated-1766058346857.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766058346857.webp",
+            "relationTo": "media"
+        },
+        "128": {
+            "url": "/api/media/file/generated-1766058474252.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766058474252.webp",
+            "relationTo": "media"
+        },
+        "130": {
+            "url": "/api/media/file/generated-1766064320070.webp",
+            "alt": "Generate an image based on: %{context}",
+            "filename": "generated-1766064320070.webp",
+            "relationTo": "media"
+        },
+        "132": {
+            "url": "/api/media/file/generated-1766072370612.webp",
+            "alt": "",
+            "filename": "generated-1766072370612.webp",
+            "relationTo": "media"
+        },
+        "133": {
+            "url": "/api/media/file/generated-1766075836618.webp",
+            "alt": "generated-1766075836618",
+            "filename": "generated-1766075836618.webp",
+            "relationTo": "media"
+        },
+        "134": {
+            "url": "/api/media/file/generated-1766076032977.webp",
+            "alt": "generated-1766076032975",
+            "filename": "generated-1766076032977.webp",
+            "relationTo": "media"
+        },
+        "135": {
+            "url": "/api/media/file/generated-1766076118508.webp",
+            "alt": "generated-1766076118508",
+            "filename": "generated-1766076118508.webp",
+            "relationTo": "media"
+        },
+        "136": {
+            "url": "/api/media/file/generated-1766076204201.webp",
+            "alt": "generated-1766076204201",
+            "filename": "generated-1766076204201.webp",
+            "relationTo": "media"
+        },
+        "137": {
+            "url": "/api/media/file/generated-1766076276039.webp",
+            "alt": "generated-1766076276039",
+            "filename": "generated-1766076276039.webp",
+            "relationTo": "media"
+        },
+        "138": {
+            "url": "/api/media/file/generated-1766076454947.webp",
+            "alt": "generated-1766076454947",
+            "filename": "generated-1766076454947.webp",
+            "relationTo": "media"
+        },
+        "139": {
+            "url": "/api/media/file/generated-1766076544348.webp",
+            "alt": "generated-1766076544348",
+            "filename": "generated-1766076544348.webp",
+            "relationTo": "media"
+        },
+        "146": {
+            "url": "/api/media/file/generated-1766078966536.webp",
+            "alt": "generated-1766078966536",
+            "filename": "generated-1766078966536.webp",
+            "relationTo": "media"
+        },
+        "147": {
+            "url": "/api/media/file/regenerated-1766126028206.webp",
+            "alt": "模块化思维, 网站设计, 乐高积木隐喻, 组件化开发, 可复用性",
+            "filename": "regenerated-1766126028206.webp",
+            "caption": "像拼乐高一样构建你的网站：每个模块独立运作，组合无限可能！",
+            "relationTo": "media"
+        },
+        "151": {
+            "url": "/api/media/file/ai-generated-1224.webp",
+            "alt": "",
+            "filename": "ai-generated-1224.webp",
+            "caption": "",
+            "relationTo": "media"
+        },
+        "152": {
+            "url": "/api/media/file/modular-web-design-lego-metaphor-1766130498143.webp",
+            "alt": "模块化网站设计 乐高隐喻 可复用组件 栅格系统",
+            "filename": "modular-web-design-lego-metaphor-1766130498143.webp",
+            "caption": "像搭乐高一样建网站——模块化设计让开发又快又稳！",
+            "relationTo": "media"
+        },
+        "153": {
+            "url": "/api/media/file/design-system-metaphor.webp",
+            "alt": "设计系统核心构成：UI组件库、设计规范、样式指南与代码库，提升一致性与团队效率",
+            "filename": "design-system-metaphor.webp",
+            "caption": "像搭积木一样构建产品——设计系统让创意高效又统一！",
+            "relationTo": "media"
+        },
+        "154": {
+            "url": "/api/media/file/efficient_brand_website.webp",
+            "alt": "中小企业网站建设 高效品牌官网 SEO优化 用户体验",
+            "filename": "efficient_brand_website.webp",
+            "caption": "你的品牌，值得一座会自己吸引客户的数字灯塔",
+            "relationTo": "media"
+        },
+        "155": {
+            "url": "/api/media/file/domain_name_hierarchy_metaphor-1766132140859.webp",
+            "alt": "域名结构 顶级域名 二级域名 子域名 域名注册",
+            "filename": "domain_name_hierarchy_metaphor-1766132140859.webp",
+            "caption": "你的品牌，在互联网荒漠中唯一发光的坐标",
+            "relationTo": "media"
+        },
+        "156": {
+            "url": "/api/media/file/service_page_metaphor.webp",
+            "alt": "高效服务页面设计 信任转化 引导客户决策",
+            "filename": "service_page_metaphor.webp",
+            "caption": "你的价值，就在这座桥的尽头",
+            "relationTo": "media"
+        },
+        "157": {
+            "url": "/api/media/file/domain-basics-guide-1766134084889.webp",
+            "alt": "域名注册基础知识指南 顶级域名解析 网站建设第一步",
+            "filename": "domain-basics-guide-1766134084889.webp",
+            "caption": "选对域名，是成功建站的第一步！",
+            "relationTo": "media"
+        },
+        "158": {
+            "url": "/api/media/file/high-conversion-homepage-design-1766134152636.webp",
+            "alt": "企业网站首页设计 高转化率 门面设计 用户信任 品牌形象",
+            "filename": "high-conversion-homepage-design-1766134152636.webp",
+            "caption": "一扇门，就是你品牌的第一句自我介绍。",
+            "relationTo": "media"
+        },
+        "159": {
+            "url": "/api/media/file/high-conversion-homepage-design.webp",
+            "alt": "企业网站首页设计 高转化率 门面设计 用户信任 品牌形象",
+            "filename": "high-conversion-homepage-design.webp",
+            "caption": "你的首页，就是客户的第一个信任信号",
+            "relationTo": "media"
+        },
+        "160": {
+            "url": "/api/media/file/some-test-image.webp",
+            "alt": "some-test-image",
+            "filename": "some-test-image.webp",
+            "caption": "some caption",
+            "relationTo": "media"
+        }
+    }
+}
