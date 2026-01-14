@@ -165,7 +165,7 @@ export class SyncEngine {
           replacements.push({
             original: originalLink,
             // Use standard markdown format with caption if available, or just filename as alt
-            new: `![${caption || imageFile.name}](${mediaId})`,
+            new: `![${caption || imageFile.name}](/media/${mediaId})`,
           });
         }
       }
@@ -200,7 +200,7 @@ export class SyncEngine {
       processedContent = processedContent.split(r.original).join(r.new);
     }
 
-    // 2. Process Internal Links [[slug]] -> [Title](/articles/id)
+    // 2. Process Internal Links [[slug]] -> [Title](/document/id)
     const linkRegex = /\[\[(.*?)\]\]/g;
     const linkMatches = Array.from(processedContent.matchAll(linkRegex));
     const linkReplacements: { original: string; new: string }[] = [];
@@ -217,18 +217,25 @@ export class SyncEngine {
       if (targetFile instanceof TFile) {
         const targetMeta = this.app.metadataCache.getFileCache(targetFile);
         const targetSlug = targetMeta?.frontmatter?.slug;
+        const targetCollection = targetMeta?.frontmatter?.collection;
 
         if (targetSlug) {
-          const cachedArticle = this.cacheManager.getArticleCache(payloadApp.name, targetSlug);
-          if (cachedArticle) {
+          let cachedDocument;
+          if (targetCollection) {
+            cachedDocument = this.cacheManager.getDocumentCache(payloadApp.name, targetCollection, targetSlug);
+          } else {
+            cachedDocument = this.cacheManager.findDocumentCacheBySlug(payloadApp.name, targetSlug);
+          }
+
+          if (cachedDocument) {
             linkReplacements.push({
               original: originalLink,
-              new: `[${alias}](/${collection}/${cachedArticle.id})`,
+              new: `[${alias}](/${cachedDocument.collection}/${cachedDocument.id})`,
             });
           } else {
             linkReplacements.push({
               original: originalLink,
-              new: `[${alias}](/${collection}/${targetSlug})`,
+              new: `[${alias}](/${targetCollection || collection}/${targetSlug})`,
             });
           }
         }
@@ -262,24 +269,25 @@ export class SyncEngine {
     let savedDoc: any | undefined;
 
     try {
-      const existingDoc = await client.getArticleBySlug(slug, collection);
+      const existingDoc = await client.getDocumentBySlug(slug, collection);
 
       if (existingDoc) {
-        savedDoc = await client.updateArticle(existingDoc.id, docData, collection);
+        savedDoc = await client.updateDocument(existingDoc.id, docData, collection);
         docId = savedDoc.id;
         new Notice("Document updated successfully.");
       } else {
-        savedDoc = await client.createArticle(docData, collection);
+        savedDoc = await client.createDocument(docData, collection);
         docId = savedDoc.id;
         new Notice("Document created successfully.");
       }
 
       // 4. Update Cache
       if (docId && savedDoc) {
-        await this.cacheManager.updateArticleCache(payloadApp.name, slug, {
+        await this.cacheManager.updateDocumentCache(payloadApp.name, collection, slug, {
           id: docId,
           last_sync_time: Date.now(),
           slug: slug,
+          collection: collection,
         });
 
         const updatedAt = this.formatDate(new Date().toISOString());
@@ -370,15 +378,15 @@ export class SyncEngine {
     await this.ensureDocMaps(app, client);
 
     try {
-      const article = await client.getArticleBySlug(slug, collection);
-      if (!article) {
+      const document = await client.getDocumentBySlug(slug, collection);
+      if (!document) {
         new Notice(`Document ${slug} not found on remote.`);
         return;
       }
 
-      let content: string = article.markdown_layout || "";
+      let content: string = document.markdown_layout || "";
       if (!content) {
-        new Notice("Remote article has no markdown content.");
+        new Notice("Remote document has no markdown content.");
         return;
       }
 
@@ -443,23 +451,27 @@ export class SyncEngine {
         content = content.split(r.original).join(r.new);
       }
 
-      // 2. Process Internal Links: [Title](/articles/id) -> [[slug]]
-      const linkRegex = /\[(.*?)\]\(\/articles\/(.*?)\)/g;
+      // 2. Process Internal Links: [Title](/collection/id) -> [[slug]]
+      const linkRegex = /\[(.*?)\]\(\/([^/]+)\/(.*?)\)/g;
       const linkMatches = Array.from(content.matchAll(linkRegex));
       const linkReplacements: { original: string; new: string }[] = [];
 
       for (const match of linkMatches) {
         const original = match[0];
         const title = match[1];
-        const id = match[2];
+        // const collection = match[2];
+        const id = match[3];
 
         let foundSlug: string | undefined;
         const appCache = this.cacheManager.getAppCache(app!.name);
-        for (const [s, item] of Object.entries(appCache.articles)) {
-          if (item.id === id) {
-            foundSlug = s;
-            break;
+        for (const [colName, docs] of Object.entries(appCache.documents)) {
+          for (const [s, item] of Object.entries(docs)) {
+            if (item.id === id) {
+              foundSlug = s;
+              break;
+            }
           }
+          if (foundSlug) break;
         }
 
         if (foundSlug) {
@@ -475,15 +487,15 @@ export class SyncEngine {
       }
 
       // 3. Update or Create File
-      const createdAt = this.formatDate(article.createdAt);
-      const updatedAt = this.formatDate(article.updatedAt);
+      const createdAt = this.formatDate(document.createdAt);
+      const updatedAt = this.formatDate(document.updatedAt);
       const lastSynced = this.formatDate(new Date().toISOString());
 
       let extraFieldsStr = "";
       if (app!.syncFields) {
         for (const field of app!.syncFields) {
           if (FRONTMATTER_RESERVED_KEYS.has(field)) continue;
-          const val = getNestedValue(article, field);
+          const val = getNestedValue(document, field);
           if (val !== undefined) {
             extraFieldsStr += `${field}: ${JSON.stringify(val)}\n`;
           }
@@ -493,7 +505,7 @@ export class SyncEngine {
       const fileContent = `---
 slug: ${slug}
 collection: ${collection}
-payload_id: ${article.id}
+payload_id: ${document.id}
 last_synced: ${lastSynced}
 ${createdAt ? `created_at: ${createdAt}` : ""}
 ${updatedAt ? `updated_at: ${updatedAt}` : ""}
@@ -511,7 +523,7 @@ ${content}`;
           await this.app.vault.createFolder(folderPath);
         }
         // Use title as filename (sanitized)
-        const rawTitle = article.title || slug;
+        const rawTitle = document.title || slug;
         // Remove \n as requested, and also remove illegal characters for filenames
         const sanitizedTitle = rawTitle.replace(/\n/g, "").replace(/[\\/:*?"<>|]/g, "");
         const fileName = `${sanitizedTitle}.md`;
@@ -533,10 +545,11 @@ ${content}`;
       }
 
       // Update Cache
-      await this.cacheManager.updateArticleCache(app!.name, slug, {
-        id: article.id,
+      await this.cacheManager.updateDocumentCache(app!.name, collection!, slug, {
+        id: document.id,
         last_sync_time: Date.now(),
         slug: slug,
+        collection: collection!,
       });
     } catch (e) {
       console.error("Pull failed", e);
@@ -546,7 +559,7 @@ ${content}`;
 
   async handleRename(file: TFile, oldPath: string) {
     if (!(file instanceof TFile) || file.extension !== "md") return;
-
+    console.log("[Payload Helper] handleRename", oldPath, "->", file.path);
     const metadata = this.app.metadataCache.getFileCache(file);
     const frontmatter = metadata?.frontmatter;
 
@@ -683,22 +696,26 @@ ${content}`;
     }
 
     // 2. Process Internal Links
-    const linkRegex = /\[(.*?)\]\(\/articles\/(.*?)\)/g;
+    const linkRegex = /\[(.*?)\]\(\/([^/]+)\/(.*?)\)/g;
     const linkMatches = Array.from(content.matchAll(linkRegex));
     const linkReplacements: { original: string; new: string }[] = [];
 
     for (const match of linkMatches) {
       const original = match[0];
       const title = match[1];
-      const id = match[2];
+      // const collection = match[2];
+      const id = match[3];
 
       let foundSlug: string | undefined;
       const appCache = this.cacheManager.getAppCache(payloadApp.name);
-      for (const [s, item] of Object.entries(appCache.articles)) {
-        if (item.id === id) {
-          foundSlug = s;
-          break;
+      for (const [colName, docs] of Object.entries(appCache.documents)) {
+        for (const [s, item] of Object.entries(docs)) {
+          if (item.id === id) {
+            foundSlug = s;
+            break;
+          }
         }
+        if (foundSlug) break;
       }
 
       if (foundSlug) {
@@ -774,10 +791,11 @@ ${content}`;
     }
 
     // Update Cache
-    await this.cacheManager.updateArticleCache(payloadApp.name, slug, {
+    await this.cacheManager.updateDocumentCache(payloadApp.name, collection, slug, {
       id: doc.id,
       last_sync_time: Date.now(),
       slug: slug,
+      collection: collection,
     });
   }
 

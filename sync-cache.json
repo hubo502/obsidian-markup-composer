@@ -1,19 +1,20 @@
 {
   "darko": {
     "media": {
-      "some-test-image.png": {
-        "hash": "8cbbb6180dc30812c5137597479048c42fc48d50e962240224eae6e56082a4a6",
-        "filename": "some-test-image.png"
+      "fallback_1.webp": {
+        "id": "49",
+        "hash": "68f07af4100baece4782b04e59783c9204499e138a63673fe7f0b8e9730d7c75",
+        "filename": "fallback_1.webp"
       },
-      "some-test-image.webp": {
-        "id": "160",
-        "hash": "1290b294419ed844fb0820dac5ccade60758ba1de44016aa5455cbde9f08d71b",
-        "filename": "some-test-image.webp"
+      "slogan.svg": {
+        "id": "50",
+        "hash": "5c8dd8949bc1cc021b772282010c18afb3f41a1885cbfc9c89adafb2e66f4c8b",
+        "filename": "slogan.svg"
       },
-      "high-conversion-homepage-design.webp": {
-        "id": 159,
-        "hash": "0269f2240b9a16db970c07b7b97142370fb02e02b3238d5e1bcb7b7693e5869e",
-        "filename": "high-conversion-homepage-design.webp"
+      "gogreen-foundations.webp": {
+        "id": "51",
+        "hash": "19e5f06c7fe0081149f39ca6eb410ab2b82def4475c1cd57d671dd1e5f8cf779",
+        "filename": "gogreen-foundations.webp"
       },
       "Singapore-Design-System.webp": {
         "id": "52",
@@ -40,108 +41,93 @@
         "hash": "dd06f40bfedd6b7d3ba986ee30d8f9c661d1d8e012b5edcbc2ff78bae73afb29",
         "filename": "nasa-storybook.webp"
       },
-      "gogreen-foundations.webp": {
-        "id": "51",
-        "hash": "19e5f06c7fe0081149f39ca6eb410ab2b82def4475c1cd57d671dd1e5f8cf779",
-        "filename": "gogreen-foundations.webp"
-      },
-      "fallback_1.webp": {
-        "id": "49",
-        "hash": "68f07af4100baece4782b04e59783c9204499e138a63673fe7f0b8e9730d7c75",
-        "filename": "fallback_1.webp"
-      },
-      "slogan.svg": {
-        "id": "50",
-        "hash": "5c8dd8949bc1cc021b772282010c18afb3f41a1885cbfc9c89adafb2e66f4c8b",
-        "filename": "slogan.svg"
-      },
       "redes-project-screenshot.webp": {
-        "id": 57,
+        "id": "57",
         "hash": "bc8e93cea5e683e4fff9a95149b25f39f0d5fe2919f9fc3e3f36bb9f6d819de2",
         "filename": "redes-project-screenshot.webp"
       },
       "redes-design-system.webp": {
-        "id": 58,
+        "id": "58",
         "hash": "f7e96fe56f4ecb91cd61477bd86046744911c02d431da823a17be84033ca5705",
         "filename": "redes-design-system.webp"
       },
       "redes-layout-2.webp": {
-        "id": 59,
+        "id": "59",
         "hash": "deb958c58ba7c9b476fdca7b8ea67f9a6e7feb4e98250e6abf5a5141aef5fcb4",
         "filename": "redes-layout-2.webp"
       },
       "gogreen-moodboard.webp": {
-        "id": 60,
+        "id": "60",
         "hash": "9fa981c8fdca75edf1a088cadcd99937368f83bde5a2d10642ade0f055aa95dc",
         "filename": "gogreen-moodboard.webp"
       },
       "primary-color-compare.webp": {
-        "id": 61,
+        "id": "61",
         "hash": "d10550e9d9eabce5510498a7ee57ebebbe2aac3be66ec8a87ae202ca613730a3",
         "filename": "primary-color-compare.webp"
       },
       "gogreen-foundations-1.webp": {
-        "id": 62,
+        "id": "62",
         "hash": "748a251ce0fa6c2f4b94e536fd8f49d3ca3c9e38129bc84f38da54e6fb0d9090",
         "filename": "gogreen-foundations-1.webp"
       },
       "gogreen-components.webp": {
-        "id": 63,
+        "id": "63",
         "hash": "ca0043f2a1307cf5b3a9de2513c8559bdc7786ef0029f516c07d7de81bec6533",
         "filename": "gogreen-components.webp"
       },
       "gogreen-components-3.webp": {
-        "id": 64,
+        "id": "64",
         "hash": "e6346316df3b185c97872d5c02283c59c2e7f4b8e54fffeff2ec087f478ae73a",
         "filename": "gogreen-components-3.webp"
       },
       "gogreen-patterns.webp": {
-        "id": 65,
+        "id": "65",
         "hash": "3613c6bd855c67f6739ba7e450fd3985f712cd8e889d09931d00a4b72552c781",
         "filename": "gogreen-patterns.webp"
       },
       "gogreen-icons.webp": {
-        "id": 66,
+        "id": "66",
         "hash": "dd295374d94bab3baf5d7be8655abd5217363a6ed7e5d010f4def1e03fa91960",
         "filename": "gogreen-icons.webp"
       },
       "gogreen-translate-main.webp": {
-        "id": 67,
+        "id": "67",
         "hash": "9784815f7cb999397b02f8e023cf4f6d58c4d279477834219638c5dbbbf89a37",
         "filename": "gogreen-translate-main.webp"
       },
       "gogreen-seo.webp": {
-        "id": 68,
+        "id": "68",
         "hash": "150dfae60acac1edfd7a829683539b96b2613dd3999ca7e6baafaaa5d1134b7c",
         "filename": "gogreen-seo.webp"
       },
       "gogreen-indexed-page.webp": {
-        "id": 69,
+        "id": "69",
         "hash": "43d7f7d2bec78ea2f055037321352106a7acfc6d67ecc916b3c9656e50e01e53",
         "filename": "gogreen-indexed-page.webp"
       },
       "wireframe.webp": {
-        "id": 70,
+        "id": "70",
         "hash": "2fcf316ea0cfee0cbea049375fa72d122095ec3586b9cf592615627ef952d65a",
         "filename": "wireframe.webp"
       },
       "holokit-moodboard.webp": {
-        "id": 71,
+        "id": "71",
         "hash": "55b6bf322e74d52c248dae1b7ccd696bc08961cea4080411decc58c62b708d2f",
         "filename": "holokit-moodboard.webp"
       },
       "holokit-photo-moodboard.webp": {
-        "id": 72,
+        "id": "72",
         "hash": "4747122f48e353cd6582f9baffcbeb2cb877d2adecce765667f4f0296a5507b6",
         "filename": "holokit-photo-moodboard.webp"
       },
       "holokit-basic-2.webp": {
-        "id": 73,
+        "id": "73",
         "hash": "c290b457b25431901f992207b4a1d537d5ed4b0866790a93405cfd4c2f78b7a9",
         "filename": "holokit-basic-2.webp"
       },
       "holokit-design-system-1.webp": {
-        "id": 74,
+        "id": "74",
         "hash": "3003791badf2f4a386f24faf29740ce43329ded30afe17011a0fc60f18dd26d2",
         "filename": "holokit-design-system-1.webp"
       },
@@ -454,108 +440,144 @@
         "id": "158",
         "hash": "854e6ec60f18aa0350a552f2029efe10defd8412f20e04d98dc8e2e6089941a9",
         "filename": "high-conversion-homepage-design-1766134152636.webp"
+      },
+      "high-conversion-homepage-design.webp": {
+        "id": "159",
+        "hash": "0269f2240b9a16db970c07b7b97142370fb02e02b3238d5e1bcb7b7693e5869e",
+        "filename": "high-conversion-homepage-design.webp"
+      },
+      "some-test-image.webp": {
+        "id": "160",
+        "hash": "1290b294419ed844fb0820dac5ccade60758ba1de44016aa5455cbde9f08d71b",
+        "filename": "some-test-image.webp"
       }
     },
-    "articles": {
-      "first-article-sync-test": {
-        "id": 11,
-        "last_sync_time": 1768294225906,
-        "slug": "first-article-sync-test"
-      },
-      "convert-test": {
-        "id": 12,
-        "last_sync_time": 1768294225461,
-        "slug": "convert-test"
-      },
-      "choose-domain": {
-        "id": 5,
-        "last_sync_time": 1768294423439,
-        "slug": "choose-domain"
-      },
-      "what-is-modular-design": {
-        "id": 9,
-        "last_sync_time": 1768294226784,
-        "slug": "what-is-modular-design"
-      },
-      "about-page-design-guide": {
-        "id": 8,
-        "last_sync_time": 1768294227198,
-        "slug": "about-page-design-guide"
-      },
-      "what-is-design-system": {
-        "id": 7,
-        "last_sync_time": 1768294227638,
-        "slug": "what-is-design-system"
-      },
-      "website-strategy-for-smes": {
-        "id": 6,
-        "last_sync_time": 1768294228018,
-        "slug": "website-strategy-for-smes"
-      },
-      "service-page-design-guide": {
-        "id": 4,
-        "last_sync_time": 1768294228788,
-        "slug": "service-page-design-guide"
-      },
-      "homepage-design-guide": {
-        "id": 3,
-        "last_sync_time": 1768294229159,
-        "slug": "homepage-design-guide"
-      },
-      "citation-test": {
-        "id": 13,
-        "last_sync_time": 1768294225093,
-        "slug": "citation-test"
-      },
-      "blog-content-test": {
-        "id": 10,
-        "last_sync_time": 1768294316005,
-        "slug": "blog-content-test"
-      },
-      "bewin": {
-        "id": 4,
-        "last_sync_time": 1768294229543,
-        "slug": "bewin"
-      },
-      "reality-design-lab": {
-        "id": 3,
-        "last_sync_time": 1768294232222,
-        "slug": "reality-design-lab"
-      },
-      "gogreentableware": {
-        "id": 2,
-        "last_sync_time": 1768294240328,
-        "slug": "gogreentableware"
-      },
-      "holokit": {
-        "id": 1,
-        "last_sync_time": 1768294243596,
-        "slug": "holokit"
-      },
-      "block-params-test": {
-        "id": 14,
-        "last_sync_time": 1768294243996,
-        "slug": "block-params-test"
-      },
-      "page-test": {
-        "id": 13,
-        "last_sync_time": 1768294244354,
-        "slug": "page-test"
+    "documents": {
+      "articles": {
+        "citation-test": {
+          "id": "13",
+          "last_sync_time": 1768313678411,
+          "slug": "citation-test",
+          "collection": "articles"
+        },
+        "convert-test": {
+          "id": "12",
+          "last_sync_time": 1768313678717,
+          "slug": "convert-test",
+          "collection": "articles"
+        },
+        "first-article-sync-test": {
+          "id": "11",
+          "last_sync_time": 1768313679094,
+          "slug": "first-article-sync-test",
+          "collection": "articles"
+        },
+        "blog-content-test": {
+          "id": "10",
+          "last_sync_time": 1768313680038,
+          "slug": "blog-content-test",
+          "collection": "articles"
+        },
+        "what-is-modular-design": {
+          "id": "9",
+          "last_sync_time": 1768313680471,
+          "slug": "what-is-modular-design",
+          "collection": "articles"
+        },
+        "about-page-design-guide": {
+          "id": "8",
+          "last_sync_time": 1768313680819,
+          "slug": "about-page-design-guide",
+          "collection": "articles"
+        },
+        "what-is-design-system": {
+          "id": "7",
+          "last_sync_time": 1768313681116,
+          "slug": "what-is-design-system",
+          "collection": "articles"
+        },
+        "website-strategy-for-smes": {
+          "id": "6",
+          "last_sync_time": 1768313681419,
+          "slug": "website-strategy-for-smes",
+          "collection": "articles"
+        },
+        "choose-domain": {
+          "id": "5",
+          "last_sync_time": 1768313681751,
+          "slug": "choose-domain",
+          "collection": "articles"
+        },
+        "service-page-design-guide": {
+          "id": "4",
+          "last_sync_time": 1768317361307,
+          "slug": "service-page-design-guide",
+          "collection": "articles"
+        },
+        "homepage-design-guide": {
+          "id": "3",
+          "last_sync_time": 1768313682370,
+          "slug": "homepage-design-guide",
+          "collection": "articles"
+        }
       },
       "cases": {
-        "id": 11,
-        "last_sync_time": 1768294244729,
-        "slug": "cases"
+        "bewin": {
+          "id": "4",
+          "last_sync_time": 1768313682697,
+          "slug": "bewin",
+          "collection": "cases"
+        },
+        "reality-design-lab": {
+          "id": "3",
+          "last_sync_time": 1768313684731,
+          "slug": "reality-design-lab",
+          "collection": "cases"
+        },
+        "gogreentableware": {
+          "id": "2",
+          "last_sync_time": 1768313691246,
+          "slug": "gogreentableware",
+          "collection": "cases"
+        },
+        "holokit": {
+          "id": "1",
+          "last_sync_time": 1768313693811,
+          "slug": "holokit",
+          "collection": "cases"
+        }
       },
-      "blog": {
-        "id": 10,
-        "last_sync_time": 1768294245106,
-        "slug": "blog"
-      },
-      "home": {
-        "id": 9,
-        "last_sync_time": 1768294245490,
-        "slug": "home"
+      "pages": {
+        "block-params-test": {
+          "id": "14",
+          "last_sync_time": 1768313694141,
+          "slug": "block-params-test",
+          "collection": "pages"
+        },
+        "page-test": {
+          "id": "13",
+          "last_sync_time": 1768313694443,
+          "slug": "page-test",
+          "collection": "pages"
+        },
+        "cases": {
+          "id": "11",
+          "last_sync_time": 1768313694742,
+          "slug": "cases",
+          "collection": "pages"
+        },
+        "blog": {
+          "id": "10",
+          "last_sync_time": 1768313695069,
+          "slug": "blog",
+          "collection": "pages"
+        },
+        "home": {
+          "id": "9",
+          "last_sync_time": 1768313695369,
+          "slug": "home",
+          "collection": "pages"
+        }
       }
     }
   }

@@ -26,7 +26,7 @@ export class SyncTestRunner {
     // Setup
     const cacheManager = new CacheManager(this.app, this.pluginDir);
     // Clear cache for test app
-    (cacheManager as any).cache["test-app"] = { media: {}, articles: {} };
+    (cacheManager as any).cache["test-app"] = { media: {}, documents: {} };
 
     const mockClient = new MockPayloadClient();
 

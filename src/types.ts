@@ -8,7 +8,7 @@ export interface PayloadMedia {
   [key: string]: any;
 }
 
-export interface PayloadArticle {
+export interface PayloadDocument {
   id: string;
   slug: string;
   title?: string;
@@ -27,13 +27,13 @@ export interface DocMapMedia {
   relationTo: string;
 }
 
-export interface DocMapArticle {
+export interface DocMapDocument {
   id: number | string;
   relationTo: string;
 }
 
 export interface DocMaps {
-  titleToDoc: Record<string, DocMapArticle>;
+  titleToDoc: Record<string, DocMapDocument>;
   idToMedia: Record<string, DocMapMedia>;
 }
 
@@ -43,15 +43,16 @@ export interface MediaCacheItem {
   filename: string;
 }
 
-export interface ArticleCacheItem {
+export interface DocumentCacheItem {
   id: string;
   last_sync_time: number;
   slug: string;
+  collection: string;
 }
 
 export interface AppCache {
   media: Record<string, MediaCacheItem>; // Key: filename
-  articles: Record<string, ArticleCacheItem>; // Key: slug
+  documents: Record<string, Record<string, DocumentCacheItem>>; // Key: collection -> slug -> item
 }
 
 export interface SyncCache {

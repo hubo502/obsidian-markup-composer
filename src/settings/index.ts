@@ -165,26 +165,26 @@ export class PayloadHelperSettingsTab extends PluginSettingTab {
       updateStatus();
 
       statusSetting.addButton((button) => {
-        button.setButtonText("Sync").onClick(async () => {
-          new Notice("Starting Sync...");
-          button.setButtonText("Syncing...");
+        button.setButtonText("Pull docs").onClick(async () => {
+          new Notice("Starting to pull docs...");
+          button.setButtonText("Pulling...");
           button.setDisabled(true);
 
           try {
             await this.plugin.syncEngine.pullDocuments(app);
             this.plugin.settings.apps[index].lastSynced = Date.now();
             this.plugin.settings.apps[index].lastSyncStatus = "success";
-            new Notice("Sync Successful!");
+            new Notice("Pull Docs Successful!");
           } catch (e) {
             console.error(e);
             this.plugin.settings.apps[index].lastSynced = Date.now();
             this.plugin.settings.apps[index].lastSyncStatus = "failed";
-            new Notice("Sync Failed!");
+            new Notice("Pull Docs Failed!");
           }
 
           await this.plugin.saveSettings();
           updateStatus();
-          button.setButtonText("Sync");
+          button.setButtonText("Pull docs");
           button.setDisabled(false);
         });
       });

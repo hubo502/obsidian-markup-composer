@@ -1,8 +1,8 @@
-import { PayloadMedia, PayloadArticle } from "../types";
+import { PayloadMedia, PayloadDocument } from "../types";
 
 export class MockPayloadClient {
   mediaStore: PayloadMedia[] = [];
-  articleStore: PayloadArticle[] = [];
+  articleStore: PayloadDocument[] = [];
 
   async findMedia(filename: string): Promise<PayloadMedia | null> {
     console.log(`[Mock] findMedia: ${filename}`);
@@ -22,14 +22,14 @@ export class MockPayloadClient {
     return media;
   }
 
-  async getDocumentBySlug(slug: string): Promise<PayloadArticle | null> {
+  async getDocumentBySlug(slug: string): Promise<PayloadDocument | null> {
     console.log(`[Mock] getDocumentBySlug: ${slug}`);
     return this.articleStore.find((a) => a.slug === slug) || null;
   }
 
-  async createDocument(data: any): Promise<PayloadArticle> {
+  async createDocument(data: any): Promise<PayloadDocument> {
     console.log(`[Mock] createDocument:`, data);
-    const article: PayloadArticle = {
+    const article: PayloadDocument = {
       id: "mock-article-" + Math.random().toString(36).substring(7),
       slug: data.slug,
       updatedAt: new Date().toISOString(),
@@ -39,7 +39,7 @@ export class MockPayloadClient {
     return article;
   }
 
-  async updateDocument(id: string, data: any): Promise<PayloadArticle> {
+  async updateDocument(id: string, data: any): Promise<PayloadDocument> {
     console.log(`[Mock] updateDocument: ${id}`, data);
     const index = this.articleStore.findIndex((a) => a.id === id);
     if (index > -1) {
@@ -49,7 +49,7 @@ export class MockPayloadClient {
     throw new Error("Document not found");
   }
 
-  async getDocuments(limit: number = 100): Promise<PayloadArticle[]> {
+  async getDocuments(limit: number = 100): Promise<PayloadDocument[]> {
     return this.articleStore;
   }
 }

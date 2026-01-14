@@ -1,6 +1,6 @@
 import { requestUrl } from "obsidian";
 import { PayloadApp } from "../settings";
-import { PayloadArticle, PayloadMedia, DocMaps } from "../types";
+import { PayloadDocument, PayloadMedia, DocMaps } from "../types";
 
 export class PayloadClient {
   constructor(private app: PayloadApp) {}
@@ -138,7 +138,7 @@ export class PayloadClient {
     }
   }
 
-  async getDocumentBySlug(slug: string, collection: string = "articles", depth: number = 0): Promise<PayloadArticle | null> {
+  async getDocumentBySlug(slug: string, collection: string = "articles", depth: number = 0): Promise<PayloadDocument | null> {
     const url = `${this.baseUrl}/api/${collection}?where[slug][equals]=${encodeURIComponent(slug)}&depth=${depth}`;
     const response = await requestUrl({
       url,
@@ -151,7 +151,7 @@ export class PayloadClient {
     return null;
   }
 
-  async createDocument(data: any, collection: string = "articles"): Promise<PayloadArticle> {
+  async createDocument(data: any, collection: string = "articles"): Promise<PayloadDocument> {
     const url = `${this.baseUrl}/api/${collection}`;
 
     const response = await requestUrl({
@@ -167,10 +167,10 @@ export class PayloadClient {
     if (response.status >= 200 && response.status < 300) {
       return response.json;
     }
-    throw new Error(`Create article failed: ${response.status} ${response.text}`);
+    throw new Error(`Create documents failed: ${response.status} ${response.text}`);
   }
 
-  async updateDocument(id: string, data: any, collection: string = "articles"): Promise<PayloadArticle> {
+  async updateDocument(id: string, data: any, collection: string = "articles"): Promise<PayloadDocument> {
     const url = `${this.baseUrl}/api/${collection}/${id}`;
 
     const response = await requestUrl({
@@ -186,10 +186,10 @@ export class PayloadClient {
     if (response.status >= 200 && response.status < 300) {
       return response.json;
     }
-    throw new Error(`Update article failed: ${response.status} ${response.text}`);
+    throw new Error(`Update document failed: ${response.status} ${response.text}`);
   }
 
-  async getDocuments(limit: number = 100, collection: string = "articles", depth: number = 0): Promise<PayloadArticle[]> {
+  async getDocuments(limit: number = 100, collection: string = "articles", depth: number = 0): Promise<PayloadDocument[]> {
     const url = `${this.baseUrl}/api/${collection}?limit=${limit}&depth=${depth}`;
     const response = await requestUrl({
       url,
